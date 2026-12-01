@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SAORA SILVER — Brand Identity &amp; Visual Guideline Book (Horizontal · EN / FA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* EXACT 4-COLOR OFFICIAL BRAND ARCHITECTURE */
+      --brand-green: #162B02;       /* Exact sampled logo color (RGB 22, 43, 2) */
+      --brand-green-soft: #213B08;
+      --brand-white: #F7F5F0;       /* Alabaster Linen White (RGB 247, 245, 240) */
+      --brand-black: #121411;       /* Obsidian Basalt Black (RGB 18, 20, 17) */
+      --brand-stone: #B8B0A2;       /* Warm Sterling Stone Secondary (RGB 184, 176, 162) */
+
+      --surface-tint: #EFECE5;
+      --ink-muted: #5A5E56;
+      --hairline: rgba(22, 43, 2, 0.14);
+      --hairline-light: rgba(247, 245, 240, 0.18);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: #DFDCD4;
+      color: var(--brand-black);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-inline-size: 100%; }
+
+    /* ================= INTERACTIVE TOP BAR (SCREEN ONLY) ================= */
+    .toolbar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.65rem 1.25rem;
+      padding: 0.65rem clamp(1rem, 3vw, 2.25rem);
+      background: rgba(22, 43, 2, 0.96);
+      color: var(--brand-white);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid rgba(184, 176, 162, 0.22);
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .toolbar-brand img { inline-size: 24px; block-size: 24px; object-fit: contain; }
+
+    .toolbar-nav {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .toolbar-nav a,
+    .toolbar-btn {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      color: rgba(247, 245, 240, 0.85);
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 245, 240, 0.18);
+      background: rgba(247, 245, 240, 0.06);
+      transition: all 0.18s ease;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .toolbar-nav a:hover,
+    .toolbar-btn:hover {
+      background: rgba(247, 245, 240, 0.18);
+      color: #fff;
+    }
+
+    .toolbar-btn--primary {
+      background: var(--brand-white);
+      color: var(--brand-green);
+      border-color: var(--brand-white);
+      font-weight: 600;
+    }
+
+    .toolbar-btn--primary:hover {
+      background: #fff;
+      color: var(--brand-green);
+    }
+
+    /* ================= HORIZONTAL PRESENTATION DECK ================= */
+    .deck {
+      inline-size: min(297mm, 100%);
+      margin-inline: auto;
+      padding-block: 1.75rem 3rem;
+      padding-inline: 1rem;
+      display: grid;
+      gap: 1.75rem;
+      justify-items: center;
+    }
+
+    /* EXACT A4 LANDSCAPE SHEET (297mm × 210mm) */
+    .slide {
+      inline-size: 297mm;
+      block-size: 210mm;
+      max-inline-size: 100%;
+      background: var(--brand-white);
+      color: var(--brand-black);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(18, 20, 17, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13mm 15mm 10.5mm;
+    }
+
+    .slide--dark {
+      background: var(--brand-green);
+      color: var(--brand-white);
+    }
+
+    .slide--obsidian {
+      background: var(--brand-black);
+      color: var(--brand-white);
+    }
+
+    .slide--split-photo {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1.48fr 0.92fr;
+    }
+
+    .slide-pad {
+      padding: 13mm 14mm 10.5mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ================= SLIDE HEADER & FOOTER ================= */
+    .s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      padding-block-end: 0.55rem;
+      margin-block-end: 0.9rem;
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .slide--dark .s-head,
+    .slide--obsidian .s-head { border-block-end-color: var(--hairline-light); }
+
+    .kicker {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brand-stone);
+      font-weight: 600;
+      margin-block-end: 0.18rem;
+    }
+
+    .s-head .kicker { color: #8A8172; }
+    .slide--dark .s-head .kicker,
+    .slide--obsidian .s-head .kicker { color: var(--brand-stone); }
+
+    .h-en {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--brand-green);
+      line-height: 1.08;
+    }
+
+    .slide--dark .h-en,
+    .slide--obsidian .h-en { color: var(--brand-white); }
+
+    .h-fa {
+      margin: 0;
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: end;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--brand-green);
+      line-height: 1.45;
+    }
+
+    .slide--dark .h-fa,
+    .slide--obsidian .h-fa { color: var(--brand-stone); }
+
+    .s-foot {
+      margin-block-start: auto;
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .slide--dark .s-foot,
+    .slide--obsidian .s-foot {
+      border-block-start-color: var(--hairline-light);
+      color: rgba(247, 245, 240, 0.56);
+    }
+
+    .s-foot .fa-f {
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.68rem;
+    }
+
+    /* ================= COMMON BILINGUAL TYPOGRAPHY ================= */
+    .bi-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+
+    .en { direction: ltr; text-align: start; font-size: 0.77rem; line-height: 1.58; color: var(--brand-black); }
+    .fa { direction: rtl; text-align: start; font-family: var(--font-fa); font-size: 0.78rem; line-height: 1.85; color: var(--brand-black); }
+
+    .en p, .fa p { margin: 0 0 0.55rem; }
+    .en p:last-child, .fa p:last-child { margin-bottom: 0; }
+
+    .lead-en {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.34;
+      color: var(--brand-green);
+      margin-block-end: 0.55rem;
+    }
+
+    .lead-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 0.94rem;
+      font-weight: 500;
+      line-height: 1.82;
+      color: var(--brand-green);
+      margin-block-end: 0.55rem;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brand-green);
+      border: 1px solid rgba(22, 43, 2, 0.24);
+      padding: 0.14rem 0.48rem;
+      border-radius: 2px;
+      margin-block-end: 0.45rem;
+      font-weight: 600;
+    }
+
+    .tag-pill--dark {
+      color: var(--brand-stone);
+      border-color: rgba(184, 176, 162, 0.35);
+    }
+
+    /* ================= SLIDE 01: COVER ================= */
+    .cover-frame {
+      position: absolute;
+      inset: 9mm;
+      border: 1px solid rgba(184, 176, 162, 0.36);
+      pointer-events: none;
+    }
+
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 3.5mm;
+      border: 1px solid rgba(184, 176, 162, 0.15);
+    }
+
+    .cover-top, .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-stone);
+      padding-inline: 4mm;
+      z-index: 2;
+    }
+
+    .cover-main {
+      display: grid;
+      grid-template-columns: 1fr 1px 1.15fr;
+      align-items: center;
+      gap: 14mm;
+      padding-inline: 12mm;
+      z-index: 2;
+    }
+
+    .cover-divider {
+      inline-size: 1px;
+      block-size: 88mm;
+      background: linear-gradient(to bottom, transparent, rgba(184, 176, 162, 0.55), transparent);
+    }
+
+    .cover-mark {
+      display: grid;
+      place-items: center;
+      gap: 1rem;
+    }
+
+    .cover-mark img {
+      inline-size: 56mm;
+      block-size: auto;
+      object-fit: contain;
+    }
+
+    .cover-title-block {
+      display: grid;
+      gap: 0.65rem;
+      text-align: start;
+    }
+
+    .cover-wordmark {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: 3.35rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      line-height: 1.02;
+      margin: 0;
+      color: var(--brand-white);
+    }
+
+    .cover-en-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--brand-stone);
+      margin: 0;
+      font-weight: 300;
+    }
+
+    .cover-fa-sub {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: start;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: rgba(247, 245, 240, 0.92);
+      margin: 0.35rem 0 0;
+    }
+
+    .cover-meta-line {
+      margin-block-start: 0.85rem;
+      padding-block-start: 0.85rem;
+      border-block-start: 1px solid rgba(184, 176, 162, 0.28);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 245, 240, 0.7);
+    }
+
+    /* ================= SLIDE 02: ETHOS + PHOTO BLEED ================= */
+    .toc-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .toc-item {
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+      padding: 0.42rem 0.55rem;
+      border-radius: 2px;
+      font-size: 0.64rem;
+    }
+
+    .toc-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      color: var(--brand-green);
+      line-height: 1.1;
+    }
+
+    .toc-item span {
+      display: block;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pillars-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-block-start: 0.85rem;
+    }
+
+    .p-box {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-inline-start: 2.5px solid var(--brand-green);
+      padding: 0.65rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    .p-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-block-end: 0.25rem;
+    }
+
+    .p-box-top strong {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--brand-green);
+    }
+
+    .p-box-top .fa-t {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--brand-black);
+    }
+
+    .p-box p { margin: 0; font-size: 0.69rem; color: var(--ink-muted); line-height: 1.48; }
+    .p-box p.fa-p { font-family: var(--font-fa); direction: rtl; font-size: 0.7rem; line-height: 1.7; margin-block-start: 0.18rem; color: var(--brand-black); }
+
+    .bleed-photo {
+      position: relative;
+      block-size: 100%;
+      overflow: hidden;
+      background: var(--brand-black);
+    }
+
+    .bleed-photo img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .bleed-caption {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      padding: 1.25rem 1.25rem 0.9rem;
+      background: linear-gradient(to top, rgba(18, 20, 17, 0.82), transparent);
+      color: var(--brand-white);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ================= SLIDE 03: LOGO SYSTEM ================= */
+    .logo-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-block: 0.65rem 0.85rem;
+    }
+
+    .l-card {
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .l-stage {
+      aspect-ratio: 4 / 3.4;
+      display: grid;
+      place-items: center;
+      padding: 1.35rem;
+    }
+
+    .l-stage img { max-block-size: 84px; inline-size: auto; object-fit: contain; }
+
+    .l-meta {
+      background: #fff;
+      padding: 0.55rem 0.7rem;
+      border-block-start: 1px solid var(--hairline);
+      font-size: 0.68rem;
+    }
+
+    .l-meta strong { display: block; color: var(--brand-green); }
+    .l-meta .fa-m { font-family: var(--font-fa); direction: rtl; display: block; color: var(--ink-muted); font-size: 0.68rem; }
+
+    .lockup-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .lockup-panel {
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 0.9rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .lockup-h {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .lockup-h img { block-size: 42px; inline-size: auto; }
+
+    .lockup-word {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.24em;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .lockup-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-block-start: 0.25rem;
+    }
+
+    /* ================= SLIDE 04: CLEAR SPACE & MISUSE ================= */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 1.25rem;
+      align-items: stretch;
+      flex: 1;
+      margin-block-end: 0.5rem;
+    }
+
+    .blueprint-box {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .clearspace-diagram {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      background-image:
+        linear-gradient(to right, rgba(22, 43, 2, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 43, 2, 0.05) 1px, transparent 1px);
+      background-size: 14px 14px;
+      border: 1px solid rgba(22, 43, 2, 0.1);
+      border-radius: 2px;
+      margin-block: 0.65rem;
+      position: relative;
+      padding: 1.4rem;
+    }
+
+    .cs-outer {
+      border: 1px dashed var(--brand-stone);
+      padding: 24px 28px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .cs-inner {
+      border: 1px solid rgba(22, 43, 2, 0.35);
+      padding: 6px;
+    }
+
+    .cs-inner img { block-size: 76px; inline-size: auto; }
+
+    .cs-badge {
+      position: absolute;
+      font-size: 0.6rem;
+      font-family: monospace;
+      color: var(--brand-green);
+      background: #fff;
+      padding: 0 4px;
+    }
+
+    .cs-badge--top { inset-block-start: -8px; inset-inline-start: 50%; transform: translateX(-50%); }
+    .cs-badge--left { inset-inline-start: -16px; inset-block-start: 50%; transform: translateY(-50%); }
+
+    .min-sizes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      font-size: 0.68rem;
+    }
+
+    .min-chip {
+      background: var(--surface-tint);
+      padding: 0.45rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--hairline);
+    }
+
+    .min-chip strong { display: block; color: var(--brand-green); font-size: 0.74rem; }
+
+    .misuse-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .misuse-card {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+    }
+
+    .misuse-stage {
+      display: grid;
+      place-items: center;
+      padding: 0.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .misuse-stage::after {
+      content: "";
+      position: absolute;
+      inline-size: 135%;
+      block-size: 1.5px;
+      background: rgba(164, 52, 40, 0.72);
+      transform: rotate(-22deg);
+    }
+
+    .misuse-stage img { max-block-size: 58px; }
+
+    .misuse-cap {
+      padding: 0.45rem 0.65rem;
+      border-block-start: 1px solid var(--hairline);
+      font-size: 0.66rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .misuse-cap .no { color: #9C352B; font-weight: 700; }
+    .misuse-cap .fa-m { font-family: var(--font-fa); direction: rtl; color: var(--ink-muted); }
+
+    /* ================= SLIDE 05: OFFICIAL 4-COLOR ARCHITECTURE ================= */
+    .color-monoliths {
+      display: grid;
+      grid-template-columns: 1.25fr 1.1fr 1fr 1fr;
+      gap: 0.85rem;
+      flex: 1;
+      margin-block: 0.55rem 0.8rem;
+    }
+
+    .monolith {
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 1.25fr 1fr;
+      background: #fff;
+    }
+
+    .monolith-swatch {
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .monolith-role {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .monolith-hex {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 1.55rem;
+      letter-spacing: 0.08em;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1;
+    }
+
+    .hex-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .monolith-info {
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .monolith-title { font-weight: 600; font-size: 0.84rem; color: var(--brand-green); }
+    .monolith-fa { font-family: var(--font-fa); direction: rtl; font-size: 0.76rem; color: var(--brand-black); margin-block: 0.1rem 0.35rem; }
+
+    .codes-dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.14rem 0.6rem;
+      font-family: monospace;
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      margin-block: 0.25rem;
+    }
+
+    .ratio-strip {
+      display: flex;
+      block-size: 18px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+
+    .ratio-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-block-start: 0.35rem;
+    }
+
+    /* ================= SLIDE 06 & 07: TYPOGRAPHY ================= */
+    .type-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 1.25rem;
+      flex: 1;
+      margin-block-end: 0.45rem;
+    }
+
+    .type-hero-card {
+      background: var(--brand-green);
+      color: var(--brand-white);
+      border-radius: 3px;
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .type-hero-card--light {
+      background: var(--surface-tint);
+      color: var(--brand-black);
+      border: 1px solid var(--hairline);
+    }
+
+    .giant-aa {
+      font-family: var(--font-serif);
+      font-size: 6.2rem;
+      font-weight: 300;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      color: var(--brand-white);
+    }
+
+    .giant-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 3.1rem;
+      font-weight: 200;
+      line-height: 1.35;
+      color: var(--brand-white);
+    }
+
+    .alpha-block {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: var(--brand-stone);
+      line-height: 1.5;
+    }
+
+    .weight-table {
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+    }
+
+    .w-row {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 0.62rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .w-meta {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .platform-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-block-start: 0.45rem;
+    }
+
+    .plat-chip {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(247, 245, 240, 0.14);
+      border: 1px solid rgba(184, 176, 162, 0.38);
+      color: var(--brand-white);
+    }
+
+    /* ================= SLIDE 08: PHOTOGRAPHY MOODBOARD ================= */
+    .photo-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.15rem;
+      flex: 1;
+      margin-block-end: 0.45rem;
+    }
+
+    .mood-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      block-size: 100%;
+    }
+
+    .mood-tile {
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: var(--brand-black);
+    }
+
+    .mood-tile img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+    .mood-cap {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      padding: 0.5rem 0.55rem;
+      background: linear-gradient(to top, rgba(18, 20, 17, 0.85), transparent);
+      color: var(--brand-white);
+      font-size: 0.62rem;
+      line-height: 1.35;
+    }
+
+    .photo-rules {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .light-bars {
+      display: grid;
+      gap: 0.45rem;
+      background: #fff;
+      border: 1px solid var(--hairline);
+      padding: 0.75rem 0.9rem;
+      border-radius: 3px;
+    }
+
+    .lb-row { display: grid; gap: 0.18rem; font-size: 0.69rem; }
+    .lb-top { display: flex; justify-content: space-between; }
+    .lb-track { block-size: 6px; background: var(--surface-tint); border-radius: 999px; overflow: hidden; }
+    .lb-fill { block-size: 100%; background: var(--brand-green); }
+
+    /* ================= SLIDE 09: PACKSHOTS & DO/DON'T ================= */
+    .pack-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-block-end: 0.85rem;
+    }
+
+    .pk-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: center;
+    }
+
+    .pk-tile img { inline-size: 112px; block-size: 132px; object-fit: cover; background: #fff; }
+
+    .pk-meta { padding: 0.65rem 0.75rem; font-size: 0.68rem; }
+    .pk-meta strong { display: block; font-family: var(--font-serif); font-size: 0.98rem; color: var(--brand-green); }
+    .pk-meta .fa-m { font-family: var(--font-fa); direction: rtl; display: block; color: var(--brand-black); font-size: 0.72rem; margin-block: 0.1rem 0.25rem; }
+
+    .rules-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      flex: 1;
+      margin-block-end: 0.45rem;
+    }
+
+    .rule-panel {
+      background: #fff;
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 0.85rem 1.05rem;
+    }
+
+    .rule-panel--do { border-inline-start: 3px solid var(--brand-green); }
+    .rule-panel--dont { border-inline-start: 3px solid var(--brand-stone); }
+
+    .rule-panel h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-green);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .rule-panel ul { margin: 0; padding-inline-start: 1rem; display: grid; gap: 0.42rem; font-size: 0.71rem; }
+    .rule-panel .fa-l { display: block; font-family: var(--font-fa); direction: rtl; color: var(--ink-muted); font-size: 0.71rem; line-height: 1.65; }
+
+    /* ================= SLIDE 10: PACKAGING & PRINT ================= */
+    .pack-spread {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 1.25rem;
+      flex: 1;
+      margin-block-end: 0.45rem;
+    }
+
+    .touchpoint-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .mock-card {
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ================= SLIDE 11: INSTAGRAM & VECTOR HIGHLIGHTS ================= */
+    .ig-spread {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 1.25rem;
+      flex: 1;
+      margin-block-end: 0.45rem;
+    }
+
+    .hl-row-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.45rem;
+      margin-block: 0.65rem 0.75rem;
+    }
+
+    .hl-mini {
+      display: grid;
+      justify-items: center;
+      gap: 0.28rem;
+      text-align: center;
+    }
+
+    .hl-dot {
+      inline-size: 46px;
+      block-size: 46px;
+      border-radius: 50%;
+      padding: 2px;
+      border: 1.25px solid rgba(22, 43, 2, 0.35);
+      display: grid;
+      place-items: center;
+    }
+
+    .hl-dot-in {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .hl-dot-in svg { inline-size: 56%; block-size: 56%; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+    .hl-mini span { font-size: 0.56rem; font-weight: 600; letter-spacing: 0.04em; color: var(--brand-green); }
+
+    .feed-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+      background: #fff;
+      padding: 0.55rem;
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+    }
+
+    .feed-6 img {
+      inline-size: 100%;
+      aspect-ratio: 3 / 3.4;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    /* ================= PRINT: EXACT A4 LANDSCAPE FULL-BLEED ================= */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: var(--brand-white);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none !important; }
+      .deck {
+        padding: 0;
+        margin: 0;
+        gap: 0;
+        inline-size: 297mm;
+      }
+      .slide {
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR (SCREEN ONLY) -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <img src="assets/brand/saora-monogram-ivory.png" alt="SAORA Monogram">
+      <span>SAORA SILVER · Brand Guidelines</span>
+    </div>
+    <nav class="toolbar-nav" aria-label="Guideline slides">
+      <a href="index.html">← Instagram Sandbox</a>
+      <a href="#s2">01 Ethos</a>
+      <a href="#s3">02 Logo</a>
+      <a href="#s5">03 Colors</a>
+      <a href="#s6">04 Typography</a>
+      <a href="#s8">05 Visuals</a>
+      <a href="#s10">06 Packaging</a>
+      <a href="#s11">07 Instagram</a>
+      <button type="button" class="toolbar-btn toolbar-btn--primary" onclick="window.print()">Save Landscape PDF · ذخیره PDF افقی</button>
+    </nav>
+  </header>
+
+  <main class="deck">
+
+    <!-- ==================== SLIDE 01: COVER (EXACT LOGO #162B02) ==================== -->
+    <section class="slide slide--dark" id="s1" aria-label="Cover">
+      <div class="cover-frame" aria-hidden="true"></div>
+      <div class="cover-top">
+        <span>SAORA SILVER · OFFICIAL BRAND IDENTITY MANUAL</span>
+        <span style="font-family: var(--font-fa); letter-spacing: 0; text-transform: none; font-size: 0.78rem;">کتابچهٔ جامع هویت بصری برند سائورا</span>
+      </div>
+
+      <div class="cover-main">
+        <div class="cover-mark">
+          <img src="assets/brand/saora-monogram-ivory.png" alt="SAORA SILVER Official Monogram">
+        </div>
+        <div class="cover-divider" aria-hidden="true"></div>
+        <div class="cover-title-block">
+          <span class="kicker" style="color: var(--brand-stone);">Visual Guideline Book · Horizontal Master</span>
+          <h1 class="cover-wordmark">SAORA<br>SILVER</h1>
+          <p class="cover-en-sub">Sculpted 925 Silver · Known by Touch</p>
+          <p class="cover-fa-sub">نقره، به روایتِ دست‌ها · نسخهٔ رسمی دوزبانه</p>
+          <div class="cover-meta-line">Edition 2.0 · Exact Logo Palette (#162B02) · EN &amp; فارسی · Tehran</div>
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <span>@SAORASTUDIOJEW</span>
+        <span>CONFIDENTIAL · BRAND STANDARDS</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: INDEX & BRAND ETHOS ==================== -->
+    <section class="slide slide--split-photo" id="s2">
+      <div class="slide-pad">
+        <div>
+          <header class="s-head">
+            <div>
+              <span class="kicker">01 · Brand Foundation &amp; Contents</span>
+              <h2 class="h-en">The Unseen Touch</h2>
+            </div>
+            <h2 class="h-fa">۰۱ · فلسفهٔ برند: لمسِ نادیده</h2>
+          </header>
+
+          <div class="toc-row" aria-label="Contents">
+            <div class="toc-item"><strong>01</strong><span>Ethos · فلسفه</span></div>
+            <div class="toc-item"><strong>02</strong><span>Logo · لوگو</span></div>
+            <div class="toc-item"><strong>03</strong><span>Colors · رنگ‌ها</span></div>
+            <div class="toc-item"><strong>04</strong><span>Fonts · فونت‌ها</span></div>
+            <div class="toc-item"><strong>05</strong><span>World · جهان بصری</span></div>
+          </div>
+
+          <div class="bi-2">
+            <div class="en">
+              <p class="lead-en">A blind horse does not read the world through eyes — it knows it through warmth, weight, breath, and absolute trust in the rider's hands.</p>
+              <p>SAORA SILVER translates this silent equestrian dialogue into architectural 925 sterling silver. Every silhouette replaces literal horse clichés with tactile curves — meant to be traced by fingertips even with eyes closed.</p>
+            </div>
+            <div class="fa">
+              <p class="lead-fa">اسبِ نابینا جهان را با چشم نمی‌شناسد؛ با گرمای کفِ دست، وزن، نفس و اعتمادِ مطلق به دستِ سوارکار می‌شناسد.</p>
+              <p>سائورا این پیوند خاموش را به نقرهٔ ۹۲۵ مجسمه‌وار ترجمه می‌کند. ما از کلیشه‌های تکراری پرهیز می‌کنیم و فرم‌هایی می‌سازیم که پیش از دیده‌شدن، زیر انگشتان حس شوند.</p>
+            </div>
+          </div>
+
+          <div class="pillars-4">
+            <article class="p-box">
+              <div class="p-box-top"><strong>01 · Tactile First</strong><span class="fa-t">اصالتِ لمس</span></div>
+              <p>Weight, brushed grain &amp; palm warmth always precede surface shine.</p>
+              <p class="fa-p">وزن نقره، بافت مات و گرمای تماس بر جلوه‌گریِ صرف اولویت دارد.</p>
+            </article>
+            <article class="p-box">
+              <div class="p-box-top"><strong>02 · Quiet Equestrian</strong><span class="fa-t">سوارکاریِ اصیل</span></div>
+              <p>Subtle tack geometry — bridle arches, stirrup curves — never literal charms.</p>
+              <p class="fa-p">الهام انتزاعی از خط عنان و رکاب؛ باوقار و به‌دور از کلیشه.</p>
+            </article>
+            <article class="p-box">
+              <div class="p-box-top"><strong>03 · Wearable Sculpture</strong><span class="fa-t">نقرهٔ مجسمه‌وار</span></div>
+              <p>Hand-carved wax cast into solid 925 silver balancing volume and void.</p>
+              <p class="fa-p">تراش دستی در موم و ریخته‌گری در نقرهٔ توپر ۹۲۵ با تعادل حجم و خلأ.</p>
+            </article>
+            <article class="p-box">
+              <div class="p-box-top"><strong>04 · Blind Trust</strong><span class="fa-t">اعتمادِ نادیده</span></div>
+              <p>Serene, modest editorial intimacy crafted for Iran's contemporary luxury eye.</p>
+              <p class="fa-p">قاب‌بندی‌های آرام و صمیمی؛ متناسب با تراز لوکس معاصر در ایران.</p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="s-foot">
+          <span>SAORA SILVER · Brand Identity Manual</span>
+          <span class="fa-f">فلسفه و ارکان برند</span>
+          <span>02 / 12</span>
+        </footer>
+      </div>
+
+      <aside class="bleed-photo">
+        <img src="assets/campaigns/c1/c1_equestrian_touch.jpg" alt="SAORA blind trust hand and horse">
+        <div class="bleed-caption">Chapter 01 · Born of Blind Trust · Tehran</div>
+      </aside>
+    </section>
+
+    <!-- ==================== SLIDE 03: LOGO SYSTEM & MASTER LOCKUPS ==================== -->
+    <section class="slide" id="s3">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">02 · Identity Mark Architecture</span>
+            <h2 class="h-en">Primary Monogram &amp; Color Lockups</h2>
+          </div>
+          <h2 class="h-fa">۰۲ · سیستم لوگو، مونوگرام و نسخه‌های رسمی</h2>
+        </header>
+
+        <div class="bi-2" style="margin-block-end: 0.45rem;">
+          <div class="en">The SAORA monogram is a single continuous calligraphic stroke—fusing the letter <strong>S</strong>, the fluid sweep of a horse's mane, and molten silver. Use only the four approved official color pairings below.</div>
+          <div class="fa">مونوگرام سائورا یک خط روان و پیوسته است که حرف <strong>S</strong>، انحنای یال اسب و حرکت نقرهٔ مذاب را در هم می‌آمیزد. لوگو منحصراً در چهار ترکیب رنگی استاندارد زیر اجرا می‌شود.</div>
+        </div>
+
+        <div class="logo-4">
+          <div class="l-card">
+            <div class="l-stage" style="background: var(--brand-green);">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="Primary Logo on #162B02">
+            </div>
+            <div class="l-meta">
+              <strong>01 · Primary Master</strong>
+              <span class="fa-m">نسخهٔ اصلی · سفید روی سبز <span class="hex-ltr">#162B02</span></span>
+              <span>Avatar, Hero Covers, Rigid Box</span>
+            </div>
+          </div>
+
+          <div class="l-card">
+            <div class="l-stage" style="background: var(--brand-white);">
+              <img src="assets/brand/saora-monogram-olive.png" alt="Green Logo on Alabaster">
+            </div>
+            <div class="l-meta">
+              <strong>02 · Editorial Light</strong>
+              <span class="fa-m">نسخهٔ روشن · سبز روی سفید کتان</span>
+              <span>Cotton Paper, Certificates, Web</span>
+            </div>
+          </div>
+
+          <div class="l-card">
+            <div class="l-stage" style="background: var(--brand-black);">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="White Logo on Obsidian">
+            </div>
+            <div class="l-meta">
+              <strong>03 · Evening Obsidian</strong>
+              <span class="fa-m">نسخهٔ شب · سفید روی مشکی بازالت</span>
+              <span>Reels End-Card, Evening Invites</span>
+            </div>
+          </div>
+
+          <div class="l-card">
+            <div class="l-stage" style="background: var(--brand-stone);">
+              <img src="assets/brand/saora-monogram-olive.png" alt="Green Logo on Stone">
+            </div>
+            <div class="l-meta">
+              <strong>04 · Tactile Secondary</strong>
+              <span class="fa-m">نسخهٔ مکمل · سبز روی سنگ نقره</span>
+              <span>Linen Pouch, Tissue, Emboss Stamp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-bar">
+          <div class="lockup-panel" style="background: var(--brand-green); color: var(--brand-white);">
+            <div class="lockup-h">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="SAORA Mark">
+              <div>
+                <div class="lockup-word">SAORA SILVER</div>
+                <div class="lockup-sub">Sculpted 925 Silver · Tehran</div>
+              </div>
+            </div>
+            <span style="font-size: 0.62rem; letter-spacing: 0.14em; color: var(--brand-stone);">HORIZONTAL LOCKUP · DARK</span>
+          </div>
+
+          <div class="lockup-panel" style="background: #fff; color: var(--brand-green);">
+            <div class="lockup-h">
+              <img src="assets/brand/saora-monogram-olive.png" alt="SAORA Mark">
+              <div>
+                <div class="lockup-word">SAORA SILVER</div>
+                <div class="lockup-sub" style="font-family: var(--font-fa); letter-spacing: 0; font-size: 0.72rem;">نقره، به روایتِ دست‌ها</div>
+              </div>
+            </div>
+            <span style="font-size: 0.62rem; letter-spacing: 0.14em; color: var(--ink-muted);">HORIZONTAL LOCKUP · LIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Identity Mark</span>
+        <span class="fa-f">چهار ترکیب رسمی مونوگرام</span>
+        <span>03 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 04: CLEAR SPACE, SCALE & MISUSE ==================== -->
+    <section class="slide" id="s4">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">02.2 · Logo Governance</span>
+            <h2 class="h-en">Clear Space, Minimum Scale &amp; Misuse</h2>
+          </div>
+          <h2 class="h-fa">حریم امن، حداقل اندازه و خط قرمزهای کاربرد لوگو</h2>
+        </header>
+      </div>
+
+      <div class="spec-grid">
+        <div class="blueprint-box">
+          <div class="bi-2" style="gap: 0.85rem;">
+            <div class="en" style="font-size: 0.72rem;">Maintain a minimum exclusion zone of <strong>0.35× monogram height</strong> on all four sides. No typography, borders, or imagery may enter this quiet frame.</div>
+            <div class="fa" style="font-size: 0.72rem; line-height: 1.72;">حریم امن پیرامون مونوگرام از هر چهار جهت برابر با <strong>۳۵٪ ارتفاع لوگو</strong> است و هیچ متن یا تصویری نباید وارد این کادر شود.</div>
+          </div>
+
+          <div class="clearspace-diagram" aria-label="Clear space construction diagram">
+            <div class="cs-outer">
+              <span class="cs-badge cs-badge--top">0.35 H</span>
+              <span class="cs-badge cs-badge--left">0.35 H</span>
+              <div class="cs-inner">
+                <img src="assets/brand/saora-monogram-olive.png" alt="SAORA clear space">
+              </div>
+            </div>
+          </div>
+
+          <div class="min-sizes">
+            <div class="min-chip"><strong>Digital Min: 32px</strong><span>Web / Mobile UI</span></div>
+            <div class="min-chip"><strong>Print Min: 12mm</strong><span>Cards / Foil Stamp</span></div>
+            <div class="min-chip"><strong>Silver Stamp: 4mm</strong><span>925 Hallmark Die</span></div>
+          </div>
+        </div>
+
+        <div class="misuse-grid">
+          <div class="misuse-card">
+            <div class="misuse-stage" style="background: var(--brand-white);">
+              <img src="assets/brand/saora-monogram-olive.png" alt="Stretched misuse" style="transform: scaleX(1.65) scaleY(0.7);">
+            </div>
+            <div class="misuse-cap"><span><span class="no">✕</span> Never stretch or distort ratio</span><span class="fa-m">کشیدگی یا تغییر تناسب</span></div>
+          </div>
+
+          <div class="misuse-card">
+            <div class="misuse-stage" style="background: #F4DCE6;">
+              <img src="assets/brand/saora-monogram-olive.png" alt="Off-palette misuse" style="filter: hue-rotate(190deg) saturate(4);">
+            </div>
+            <div class="misuse-cap"><span><span class="no">✕</span> Never use off-palette colors</span><span class="fa-m">رنگ‌های خارج از پالت</span></div>
+          </div>
+
+          <div class="misuse-card">
+            <div class="misuse-stage" style="background: var(--brand-green);">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="Drop shadow misuse" style="filter: drop-shadow(8px 8px 3px #000) blur(0.4px);">
+            </div>
+            <div class="misuse-cap"><span><span class="no">✕</span> Never add drop shadows or glow</span><span class="fa-m">افکت سایه یا درخشش</span></div>
+          </div>
+
+          <div class="misuse-card">
+            <div class="misuse-stage" style="background: linear-gradient(135deg, #4b382a, #9e8a6e, #24211e);">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="Rotated misuse" style="transform: rotate(24deg); opacity: 0.55;">
+            </div>
+            <div class="misuse-cap"><span><span class="no">✕</span> Never rotate or place over clutter</span><span class="fa-m">چرخش یا پس‌زمینه شلوغ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Logo Governance</span>
+        <span class="fa-f">استانداردهای حفاظت از نشان برند</span>
+        <span>04 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 05: OFFICIAL 4-COLOR SYSTEM ==================== -->
+    <section class="slide" id="s5">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">03 · Official 4-Color Palette</span>
+            <h2 class="h-en">Exact Brand Color Architecture</h2>
+          </div>
+          <h2 class="h-fa">۰۳ · نظام چهار رنگ رسمی برند (بر اساس کد دقیق لوگو)</h2>
+        </header>
+      </div>
+
+      <div class="color-monoliths">
+        <!-- 1. EXACT LOGO GREEN -->
+        <article class="monolith">
+          <div class="monolith-swatch" style="background: #162B02; color: #F7F5F0;">
+            <span class="monolith-role">01 · PRIMARY (EXACT LOGO)</span>
+            <span class="monolith-hex">#162B02</span>
+          </div>
+          <div class="monolith-info">
+            <div>
+              <div class="monolith-title">SAORA Forest Green</div>
+              <div class="monolith-fa">سبز جنگلی اصیل سائورا</div>
+              <div class="codes-dl">
+                <span>HEX</span><span>#162B02</span>
+                <span>RGB</span><span>22 · 43 · 2</span>
+                <span>CMYK</span><span>49 · 0 · 95 · 83</span>
+                <span>WCAG</span><span>AAA (15.1:1 on White)</span>
+              </div>
+            </div>
+            <div style="font-size: 0.66rem; color: var(--ink-muted);">Signature brand ground, logo backdrop, rigid jewelry boxes, hero headlines &amp; cover cards.</div>
+          </div>
+        </article>
+
+        <!-- 2. BRAND WHITE -->
+        <article class="monolith">
+          <div class="monolith-swatch" style="background: #F7F5F0; color: #162B02; border-block-end: 1px solid var(--hairline);">
+            <span class="monolith-role">02 · BRAND WHITE</span>
+            <span class="monolith-hex">#F7F5F0</span>
+          </div>
+          <div class="monolith-info">
+            <div>
+              <div class="monolith-title">Alabaster Linen</div>
+              <div class="monolith-fa">سفیدِ کتان / مرمر</div>
+              <div class="codes-dl">
+                <span>HEX</span><span>#F7F5F0</span>
+                <span>RGB</span><span>247 · 245 · 240</span>
+                <span>CMYK</span><span>0 · 1 · 3 · 3</span>
+                <span>PURE</span><span>#FFFFFF (Packshots)</span>
+              </div>
+            </div>
+            <div style="font-size: 0.66rem; color: var(--ink-muted);">Logo stroke, editorial backgrounds, cotton stationery &amp; negative space. Pure white only for SKU sweeps.</div>
+          </div>
+        </article>
+
+        <!-- 3. BRAND BLACK -->
+        <article class="monolith">
+          <div class="monolith-swatch" style="background: #121411; color: #F7F5F0;">
+            <span class="monolith-role">03 · BRAND BLACK</span>
+            <span class="monolith-hex">#121411</span>
+          </div>
+          <div class="monolith-info">
+            <div>
+              <div class="monolith-title">Obsidian Basalt</div>
+              <div class="monolith-fa">مشکیِ بازالت</div>
+              <div class="codes-dl">
+                <span>HEX</span><span>#121411</span>
+                <span>RGB</span><span>18 · 20 · 17</span>
+                <span>CMYK</span><span>72 · 64 · 68 · 86</span>
+                <span>WCAG</span><span>AAA (17.4:1 on White)</span>
+              </div>
+            </div>
+            <div style="font-size: 0.66rem; color: var(--ink-muted);">Organic charcoal-black with subtle green undertone for typography, evening media &amp; B&amp;W shadows.</div>
+          </div>
+        </article>
+
+        <!-- 4. ONE SECONDARY COLOR -->
+        <article class="monolith">
+          <div class="monolith-swatch" style="background: #B8B0A2; color: #162B02;">
+            <span class="monolith-role">04 · SECONDARY COLOR</span>
+            <span class="monolith-hex">#B8B0A2</span>
+          </div>
+          <div class="monolith-info">
+            <div>
+              <div class="monolith-title">Warm Sterling Stone</div>
+              <div class="monolith-fa">سنگِ نقره / تراورتن گرم</div>
+              <div class="codes-dl">
+                <span>HEX</span><span>#B8B0A2</span>
+                <span>RGB</span><span>184 · 176 · 162</span>
+                <span>CMYK</span><span>0 · 4 · 12 · 28</span>
+                <span>WCAG</span><span>AAA (7.3:1 on #162B02)</span>
+              </div>
+            </div>
+            <div style="font-size: 0.66rem; color: var(--ink-muted);">Sole secondary accent bridging 925 silver &amp; travertine: hairlines, kickers, pouches &amp; foil accents.</div>
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <div class="ratio-strip" aria-label="Brand color ratio">
+          <div style="flex: 45; background: #F7F5F0;"></div>
+          <div style="flex: 30; background: #162B02;"></div>
+          <div style="flex: 15; background: #B8B0A2;"></div>
+          <div style="flex: 10; background: #121411;"></div>
+        </div>
+        <div class="ratio-labels">
+          <span><strong>45%</strong> Alabaster Linen (#F7F5F0)</span>
+          <span><strong>30%</strong> SAORA Forest Green (#162B02)</span>
+          <span><strong>15%</strong> Warm Sterling Stone (#B8B0A2)</span>
+          <span><strong>10%</strong> Obsidian Basalt (#121411)</span>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Color System</span>
+        <span class="fa-f">کدهای دقیق دیجیتال و چاپ</span>
+        <span>05 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 06: TYPOGRAPHY I — ENGLISH ==================== -->
+    <section class="slide" id="s6">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">04.1 · English Typography (Free · Cross-Platform)</span>
+            <h2 class="h-en">Cormorant Garamond &amp; Inter</h2>
+          </div>
+          <h2 class="h-fa">۰۴.۱ · تایپوگرافی انگلیسی (رایگان و قابل دسترس در همه پلتفرم‌ها)</h2>
+        </header>
+      </div>
+
+      <div class="type-layout">
+        <div class="type-hero-card">
+          <div>
+            <span class="tag-pill tag-pill--dark">DISPLAY SERIF · SIL OFL FREE</span>
+            <div class="giant-aa">Aa</div>
+            <div style="font-family: var(--font-serif); font-size: 1.55rem; font-style: italic; margin-block: 0.55rem 0.65rem; color: var(--brand-white);">Sculpted silver. Known by touch.</div>
+            <div class="alpha-block">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z<br>0 1 2 3 4 5 6 7 8 9 · &amp; — “ ”</div>
+          </div>
+          <div>
+            <div style="font-size: 0.66rem; color: rgba(247,245,240,0.75);">Bundled in <code>SAORA/Fonts/</code> · Variable + Static TTF</div>
+            <div class="platform-strip">
+              <span class="plat-chip">Google Fonts</span>
+              <span class="plat-chip">Figma</span>
+              <span class="plat-chip">Canva</span>
+              <span class="plat-chip">Adobe CC</span>
+              <span class="plat-chip">CapCut</span>
+              <span class="plat-chip">Free SIL OFL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="weight-table">
+          <div class="w-row">
+            <div>
+              <div class="w-meta">HERO DISPLAY · CORMORANT LIGHT 300 · TRACKING +0.16EM</div>
+              <div style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 300; letter-spacing: 0.14em; color: var(--brand-green);">THE UNSEEN TOUCH</div>
+            </div>
+            <span class="w-meta">42–64 pt</span>
+          </div>
+
+          <div class="w-row">
+            <div>
+              <div class="w-meta">POETIC SUBHEAD · CORMORANT ITALIC 400</div>
+              <div style="font-family: var(--font-serif); font-size: 1.35rem; font-style: italic; color: var(--brand-black);">Born from the quiet trust of a blind horse.</div>
+            </div>
+            <span class="w-meta">18–26 pt</span>
+          </div>
+
+          <div class="w-row">
+            <div>
+              <div class="w-meta">PIECE TITLES · CORMORANT MEDIUM 500</div>
+              <div style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 500; color: var(--brand-green);">NAZARI Bridle Void Ring · Solid 925 Silver</div>
+            </div>
+            <span class="w-meta">14–18 pt</span>
+          </div>
+
+          <div class="w-row" style="background: var(--surface-tint);">
+            <div>
+              <div class="w-meta">COMPANION SANS · INTER REGULAR 400 &amp; MEDIUM 500</div>
+              <div style="font-family: var(--font-sans); font-size: 0.84rem; letter-spacing: 0.08em; color: var(--brand-black); margin-block-start: 0.25rem;">COLLECTION 01 · 925 STERLING SILVER · TEHRAN</div>
+              <div style="font-family: var(--font-sans); font-size: 0.76rem; color: var(--ink-muted); margin-block-start: 0.2rem;">Clean geometric Swiss sans reserved strictly for small uppercase labels, captions, pricing specs, and digital UI.</div>
+            </div>
+            <span class="w-meta">9–12 pt</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · English Typography</span>
+        <span class="fa-f">فونت‌های دانلودشده در پوشه Fonts/</span>
+        <span>06 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 07: TYPOGRAPHY II — PERSIAN / FARSI ==================== -->
+    <section class="slide" id="s7">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">04.2 · Persian Typography (Free · Cross-Platform)</span>
+            <h2 class="h-en">Vazirmatn (وزیرمتن) &amp; Bilingual Rules</h2>
+          </div>
+          <h2 class="h-fa">۰۴.۲ · تایپوگرافی فارسی: وزیرمتن و قواعد صفحه‌آرایی دوزبانه</h2>
+        </header>
+      </div>
+
+      <div class="type-layout">
+        <div class="weight-table" style="direction: rtl;">
+          <div class="w-row">
+            <div>
+              <div class="w-meta" style="direction: ltr;">DISPLAY HEADLINE · VAZIRMATN EXTRALIGHT 200 / LIGHT 300</div>
+              <div style="font-family: var(--font-fa); font-size: 1.55rem; font-weight: 200; color: var(--brand-green);">نقره، به روایتِ دست‌ها</div>
+            </div>
+            <span class="w-meta">28–44 pt</span>
+          </div>
+
+          <div class="w-row">
+            <div>
+              <div class="w-meta" style="direction: ltr;">EDITORIAL STATEMENT · VAZIRMATN LIGHT 300 · LINE-HEIGHT 1.85</div>
+              <div style="font-family: var(--font-fa); font-size: 1.05rem; font-weight: 300; color: var(--brand-black);">چشم‌ها می‌بندند؛ دست‌ها تمامِ داستان را به یاد می‌آورند.</div>
+            </div>
+            <span class="w-meta">14–18 pt</span>
+          </div>
+
+          <div class="w-row">
+            <div>
+              <div class="w-meta" style="direction: ltr;">CAPTION &amp; BODY · VAZIRMATN REGULAR 400</div>
+              <div style="font-family: var(--font-fa); font-size: 0.86rem; font-weight: 400; color: var(--brand-black); line-height: 1.8;">هر قطعهٔ سائورا ابتدا در موم تراشیده و سپس در نقرهٔ توپر ۹۲۵ ریخته‌گری می‌شود تا وزن و بافتِ آن زیر انگشتان ماندگار بماند.</div>
+            </div>
+            <span class="w-meta">10–12 pt</span>
+          </div>
+
+          <div class="w-row" style="background: var(--surface-tint);">
+            <div>
+              <div class="w-meta" style="direction: ltr;">BILINGUAL PAIRING &amp; NUMBER RULES · قواعد دوزبانه</div>
+              <div style="font-family: var(--font-fa); font-size: 0.78rem; color: var(--brand-black); line-height: 1.78; margin-block-start: 0.2rem;">
+                • همیشه از وزن‌های سبک (<strong>ExtraLight / Light / Regular</strong>) استفاده کنید؛ از تیترهای خیلی ضخیم (Heavy) پرهیز شود.<br>
+                • در فارسی حتماً از <strong>اعداد فارسی (۹۲۵، ۱۴۰۵)</strong> و نیم‌فاصلهٔ دقیق (<em>دست‌تراش، به‌زودی</em>) استفاده شود.<br>
+                • در طراحی دوزبانه، فارسی هم‌ردیف راست‌چین و انگلیسی چپ‌چین یا یک خط کوتاه زیر متن فارسی قرار گیرد.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="type-hero-card">
+          <div style="direction: rtl; text-align: start;">
+            <span class="tag-pill tag-pill--dark" style="direction: ltr;">PERSIAN PRIMARY · GOOGLE FONTS SIL OFL</span>
+            <div class="giant-fa">اب‌پ‌ت<br>وزیرمتن</div>
+            <div style="font-family: var(--font-fa); font-size: 0.96rem; color: var(--brand-stone); line-height: 1.9; margin-block-start: 0.75rem;">
+              ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی<br>
+              ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ · « » — ، ؛
+            </div>
+          </div>
+          <div>
+            <div style="font-size: 0.68rem; color: rgba(247,245,240,0.78); font-family: var(--font-fa); direction: rtl;">
+              رایگان و متن‌باز — شامل فایل Variable و تمامی وزن‌های Static در پوشهٔ <code>Fonts/Farsi-Vazirmatn</code>
+            </div>
+            <div class="platform-strip">
+              <span class="plat-chip">Google Fonts</span>
+              <span class="plat-chip">Figma</span>
+              <span class="plat-chip">Canva</span>
+              <span class="plat-chip">CapCut</span>
+              <span class="plat-chip">macOS / Windows</span>
+              <span class="plat-chip">100% Free</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Persian Typography</span>
+        <span class="fa-f">وزیرمتن · استاندارد تایپوگرافی فارسی</span>
+        <span>07 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 08: PHOTOGRAPHY & ART DIRECTION ==================== -->
+    <section class="slide" id="s8">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">05 · Photographic World &amp; Mood</span>
+            <h2 class="h-en">Art Direction, Lighting &amp; Framing</h2>
+          </div>
+          <h2 class="h-fa">۰۵ · جهان عکاسی، نورپردازی و قاب‌بندی برند</h2>
+        </header>
+      </div>
+
+      <div class="photo-layout">
+        <div class="mood-4">
+          <figure class="mood-tile" style="margin:0;">
+            <img src="assets/campaigns/c1/c1_editorial_eyes.jpg" alt="Sensory editorial portrait">
+            <figcaption class="mood-cap"><strong>01 · Sensory Eyes</strong><br>Soft side daylight</figcaption>
+          </figure>
+          <figure class="mood-tile" style="margin:0;">
+            <img src="assets/campaigns/c2/c2_still_ceramics.jpg" alt="Sculptural ceramic still life">
+            <figcaption class="mood-cap"><strong>02 · Gallery Object</strong><br>Stone &amp; ceramic</figcaption>
+          </figure>
+          <figure class="mood-tile" style="margin:0;">
+            <img src="assets/campaigns/c2/c2_mono_hands.jpg" alt="Monochrome hands study">
+            <figcaption class="mood-cap"><strong>03 · Monochrome</strong><br>Obsidian B&amp;W pause</figcaption>
+          </figure>
+          <figure class="mood-tile" style="margin:0;">
+            <img src="assets/campaigns/c3/c3_evening_table.jpg" alt="Candlelit evening transition">
+            <figcaption class="mood-cap"><strong>04 · Evening Glow</strong><br>Stable to dinner</figcaption>
+          </figure>
+        </div>
+
+        <div class="photo-rules">
+          <div class="light-bars">
+            <span class="tag-pill" style="margin-block-end: 0.25rem;">LIGHTING MIX · ترکیب نورپردازی</span>
+            <div class="lb-row">
+              <div class="lb-top"><span><strong>60%</strong> Soft Directional Window Daylight</span><span style="font-family: var(--font-fa);">نور جهت‌دار پنجره</span></div>
+              <div class="lb-track"><div class="lb-fill" style="inline-size: 60%;"></div></div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-top"><span><strong>25%</strong> Golden-Hour Stable Backlight</span><span style="font-family: var(--font-fa);">نور طلایی باشگاه</span></div>
+              <div class="lb-track"><div class="lb-fill" style="inline-size: 25%;"></div></div>
+            </div>
+            <div class="lb-row">
+              <div class="lb-top"><span><strong>15%</strong> Low-Key Evening Candlelight</span><span style="font-family: var(--font-fa);">نور ملایم شمع</span></div>
+              <div class="lb-track"><div class="lb-fill" style="inline-size: 15%;"></div></div>
+            </div>
+          </div>
+
+          <div class="en" style="background: #fff; border: 1px solid var(--hairline); padding: 0.72rem 0.9rem; border-radius: 3px; font-size: 0.71rem;">
+            <strong style="color: var(--brand-green); display: block; margin-block-end: 0.2rem;">Tactile Material Palette &amp; Iran Editorial Framing</strong>
+            Max 2–3 raw props per frame: dark volcanic basalt, honed travertine, matte bone ceramic, oiled dark leather reins, unbleached cotton rag paper, and horse coat/mane. Center human framing on hands, wrists, ears, side profiles, closed eyes, and tailored linen/wool — inherently refined for Iran's luxury market.
+          </div>
+
+          <div class="fa" style="background: var(--surface-tint); border: 1px solid var(--hairline); padding: 0.72rem 0.9rem; border-radius: 3px; font-size: 0.72rem; line-height: 1.75;">
+            <strong style="color: var(--brand-green); display: block;">متریال‌های مجاز و قاب‌بندی بومی ایران</strong>
+            حداکثر ۲ تا ۳ متریال خام در هر کادر: سنگ بازالت، تراورتن، سرامیک مات، چرم زین، کاغذ کتان خام و بافت یال اسب. تمرکز انسانی روی دست، مچ، گوش، نیم‌رخ، چشمان بسته و پوشش شیک کتان و پشمی.
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Art Direction</span>
+        <span class="fa-f">نورپردازی، بافت و زیبایی‌شناسی عکاسی</span>
+        <span>08 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 09: PACKSHOT STANDARDS & DO / DON'T ==================== -->
+    <section class="slide" id="s9">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">05.2 · Studio E-Commerce &amp; Production Standards</span>
+            <h2 class="h-en">White-BG Packshots &amp; Visual Guardrails</h2>
+          </div>
+          <h2 class="h-fa">استاندارد پک‌شات سفید محصولات و بایدها / نبایدهای بصری</h2>
+        </header>
+
+        <div class="pack-3">
+          <div class="pk-tile">
+            <img src="assets/campaigns/c1/c1_prod_1_ring.jpg" alt="NAZARI Ring">
+            <div class="pk-meta">
+              <strong>NAZARI Ring</strong>
+              <span class="fa-m">انگشتر نظاری</span>
+              <span>Pure <span class="hex-ltr">#FFFFFF</span> sweep · 3:4 vertical · natural soft contact shadow.</span>
+            </div>
+          </div>
+          <div class="pk-tile">
+            <img src="assets/campaigns/c1/c1_prod_2_cuff.jpg" alt="LAMSEH Cuff">
+            <div class="pk-meta">
+              <strong>LAMSEH Cuff</strong>
+              <span class="fa-m">کاف لمسه</span>
+              <span>True cool 925 sterling silver tone · zero artificial chrome glare.</span>
+            </div>
+          </div>
+          <div class="pk-tile">
+            <img src="assets/campaigns/c3/c3_prod_1_bracelet.jpg" alt="REKAB Bracelet">
+            <div class="pk-meta">
+              <strong>REKAB Bracelet</strong>
+              <span class="fa-m">دستبند رکاب</span>
+              <span>Balanced negative space · satin brushed grain sharply resolved.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-2">
+        <div class="rule-panel rule-panel--do">
+          <h3><span>Always Do</span><span style="font-family: var(--font-fa); letter-spacing: 0;">همیشه رعایت شود</span></h3>
+          <ul>
+            <li>Photograph every new SKU on pure solid white (<span class="hex-ltr">#FFFFFF</span>) first before editorial campaigns.<span class="fa-l">هر قطعهٔ جدید ابتدا روی سفید خالص عکاسی شود و سپس وارد کمپین ادیتوریال گردد.</span></li>
+            <li>Preserve authentic brushed 925 sterling silver color — crisp neutral highlights, never yellow tint.<span class="fa-l">رنگ واقعی نقرهٔ ۹۲۵ مات حفظ شود و با فیلتر زرد یا نارنجی تغییر داده نشود.</span></li>
+            <li>Keep nails bare or neutral; dress models in <span class="hex-ltr">#F7F5F0</span> linen, <span class="hex-ltr">#162B02</span> wool, or <span class="hex-ltr">#121411</span> knits.<span class="fa-l">ناخن‌های تمیز و ساده؛ پوشاک کاملاً هماهنگ با چهار رنگ رسمی برند.</span></li>
+            <li>Lead human frames with tactile gestures — hands touching horse coat, closed eyes, quiet side profiles.<span class="fa-l">تمرکز انسانی همواره روی لمس، دست‌ها، نیم‌رخ آرام و حس تماس باشد.</span></li>
+          </ul>
+        </div>
+
+        <div class="rule-panel rule-panel--dont">
+          <h3><span>Never Do</span><span style="font-family: var(--font-fa); letter-spacing: 0;">هرگز استفاده نشود</span></h3>
+          <ul>
+            <li>Never use direct harsh camera flash, busy floral props, acrylic stands, or neon gradients.<span class="fa-l">فلاش مستقیم و تند، پس‌زمینه‌های گل‌دار، استند پلاستیکی یا رنگ‌های نئونی ممنوع است.</span></li>
+            <li>Never use literal cartoonish horseshoes, pony icons, loud sale badges, or clashing bright emojis.<span class="fa-l">کلیشه‌های کارتونی اسب، برچسب‌های شلوغ تخفیف و ایموجی‌های رنگی نامتناسب ممنوع است.</span></li>
+            <li>Never bake cluttered text directly onto photographs; keep photography pure, quiet, and timeless.<span class="fa-l">نوشته‌های شلوغ روی عکس قرار نگیرد؛ تایپوگرافی فقط در کارت‌های برند و استوری استفاده شود.</span></li>
+            <li>Never distort true silver weight with hyper-glossy 3D chrome reflections or artificial color grading.<span class="fa-l">از برق مصنوعی سه‌بعدی یا فیلترهای رنگی غلیظ که اصالت نقره را پنهان می‌کنند پرهیز شود.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-block-end: 0.5rem;">
+        <div class="min-chip"><strong>Packshot Sweep</strong><span>Pure #FFFFFF · Soft Shadow</span></div>
+        <div class="min-chip"><strong>Feed Aspect Ratio</strong><span>3:4 Vertical Portrait</span></div>
+        <div class="min-chip"><strong>Reels &amp; Stories</strong><span>9:16 Vertical · 24fps</span></div>
+        <div class="min-chip"><strong>Silver Calibration</strong><span>Neutral Cool 925 · Zero Cast</span></div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Production Guardrails</span>
+        <span class="fa-f">استاندارد عکاسی محصول و کنترل کیفیت</span>
+        <span>09 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 10: PACKAGING & TACTILE PRINT ==================== -->
+    <section class="slide" id="s10">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">06 · Physical Touchpoints &amp; Unboxing</span>
+            <h2 class="h-en">Packaging, Stationery &amp; Print Specs</h2>
+          </div>
+          <h2 class="h-fa">۰۶ · بسته‌بندی اختصاصی، چاپ و تجربهٔ لمس فیزیکی</h2>
+        </header>
+      </div>
+
+      <div class="pack-spread">
+        <figure class="mood-tile" style="margin:0; border-radius: 3px;">
+          <img src="assets/brand/saora-packaging-forest.jpg" alt="SAORA packaging direction">
+          <figcaption class="mood-cap"><strong>Tactile Unboxing Direction</strong> · Matte #162B02 Forest Green Rigid Box + Raw Cotton Envelope</figcaption>
+        </figure>
+
+        <div class="touchpoint-grid">
+          <div class="mock-card" style="background: var(--brand-green); color: var(--brand-white);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.5rem;">
+              <span class="tag-pill tag-pill--dark" style="margin:0;">RIGID BOX · <span style="font-family: var(--font-fa); letter-spacing:0;">جعبه اصلی</span></span>
+              <span class="hex-ltr" style="font-size: 0.64rem; color: var(--brand-stone);">#162B02</span>
+            </div>
+            <div style="display:grid; place-items:center; padding-block: 0.35rem;">
+              <img src="assets/brand/saora-monogram-ivory.png" alt="Box Lid Mark" style="block-size: 46px;">
+            </div>
+            <div>
+              <div style="font-size: 0.67rem; color: rgba(247,245,240,0.86); line-height: 1.48;">Soft-touch matte Forest Green linen-wrap rigid box with <strong>blind debossed</strong> or brushed silver-foil monogram.</div>
+              <div class="fa" style="font-size: 0.68rem; color: var(--brand-stone); line-height: 1.6; margin-block-start: 0.25rem;">جعبهٔ سختِ مات به رنگ سبز <span class="hex-ltr">#162B02</span> با حک فرورفته یا نقره‌کوب ظریف روی درِ جعبه.</div>
+            </div>
+          </div>
+
+          <div class="mock-card" style="background: var(--brand-white); color: var(--brand-black);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.5rem;">
+              <span class="tag-pill" style="margin:0;">925 CARD · <span style="font-family: var(--font-fa); letter-spacing:0;">کارت اصالت</span></span>
+              <span style="font-family: var(--font-sans); font-size: 0.64rem; color: var(--ink-muted);">350 GSM</span>
+            </div>
+            <div style="text-align: center; padding-block: 0.3rem;">
+              <img src="assets/brand/saora-monogram-olive.png" alt="Card Mark" style="block-size: 28px; margin-inline: auto; margin-block-end: 0.2rem;">
+              <div style="font-family: var(--font-serif); font-size: 0.88rem; letter-spacing: 0.16em; color: var(--brand-green);">SOLID 925 STERLING SILVER</div>
+            </div>
+            <div>
+              <div style="font-size: 0.67rem; color: var(--ink-muted); line-height: 1.48;">Uncoated deckle-edge Alabaster cotton card (<span class="hex-ltr">#F7F5F0</span>) tucked in matching envelope.</div>
+              <div class="fa" style="font-size: 0.68rem; color: var(--brand-black); line-height: 1.6; margin-block-start: 0.25rem;">کارت اصالت عیار ۹۲۵ روی کاغذ کتانِ بدون روکش ۳۵۰ گرم با پاکت هم‌جنس.</div>
+            </div>
+          </div>
+
+          <div class="mock-card" style="background: var(--brand-stone); color: var(--brand-green);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.5rem;">
+              <span class="tag-pill" style="margin:0; border-color: rgba(22,43,2,0.35);">POUCH · <span style="font-family: var(--font-fa); letter-spacing:0;">کیسه پارچه‌ای</span></span>
+              <span class="hex-ltr" style="font-size: 0.64rem; color: var(--brand-green);">#B8B0A2</span>
+            </div>
+            <div style="font-size: 0.68rem; line-height: 1.5; margin-block: 0.35rem;">
+              <strong>Warm Sterling Stone (<span class="hex-ltr">#B8B0A2</span>)</strong> raw washed cotton-linen drawstring pouch stamped in <span class="hex-ltr">#162B02</span> monogram — protects 925 silver during daily travel and riding-bag carry.
+            </div>
+            <div class="fa" style="font-size: 0.68rem; line-height: 1.65;">کیسهٔ کتانِ خام به رنگ سنگِ نقره با مهر سبز سائورا برای نگهداری ضدتیرگی و حمل روزمره.</div>
+          </div>
+
+          <div class="mock-card" style="background: var(--brand-black); color: var(--brand-white);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap: 0.5rem;">
+              <span class="tag-pill tag-pill--dark" style="margin:0;">RIBBON &amp; CARE · <span style="font-family: var(--font-fa); letter-spacing:0;">روبان</span></span>
+              <span class="hex-ltr" style="font-size: 0.64rem; color: var(--brand-stone);">#121411</span>
+            </div>
+            <div style="font-size: 0.68rem; color: rgba(247,245,240,0.86); line-height: 1.5; margin-block: 0.35rem;">
+              Obsidian (<span class="hex-ltr">#121411</span>) matte 10mm grosgrain ribbon + bilingual Silver Care slip detailing complimentary studio re-polishing.
+            </div>
+            <div class="fa" style="font-size: 0.68rem; color: var(--brand-stone); line-height: 1.65;">روبان کتان مات مشکی بازالت (۱۰ میلی‌متری) به‌همراه راهنمای دوزبانهٔ نگهداری و سرویس جلای رایگان.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Print &amp; Packaging</span>
+        <span class="fa-f">مشخصات چاپ، کاغذ و بسته‌بندی</span>
+        <span>10 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 11: INSTAGRAM ARCHITECTURE & VECTOR HIGHLIGHTS ==================== -->
+    <section class="slide" id="s11">
+      <div>
+        <header class="s-head">
+          <div>
+            <span class="kicker">07 · Digital Flagship (@saorastudiojew)</span>
+            <h2 class="h-en">Instagram Grid, Bio &amp; Vector Highlights</h2>
+          </div>
+          <h2 class="h-fa">۰۷ · معماری اینستاگرام، هایلایت‌های وکتوری و ریتم فید</h2>
+        </header>
+      </div>
+
+      <div class="ig-spread">
+        <div style="display: grid; grid-template-rows: auto auto 1fr; gap: 0.65rem;">
+          <div style="background: #fff; border: 1px solid var(--hairline); border-radius: 3px; padding: 0.78rem 0.95rem;">
+            <span class="tag-pill" style="margin-block-end: 0.32rem;">OFFICIAL BIO LOCKUP · <span style="font-family: var(--font-fa); letter-spacing:0;">بیوی رسمی</span></span>
+            <div style="display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: center;">
+              <img src="assets/brand/saora-avatar-olive.png" alt="Avatar" style="inline-size: 60px; block-size: 60px; border-radius: 50%; border: 2px solid var(--brand-stone);">
+              <div style="font-size: 0.74rem; line-height: 1.48;">
+                <strong style="letter-spacing: 0.08em; color: var(--brand-green);">SAORA SILVER</strong> · <code>@saorastudiojew</code><br>
+                <span style="font-family: var(--font-fa); color: var(--brand-green); font-weight: 500;">نقره، به روایتِ دست‌ها</span><br>
+                Sculpted 925 Silver · Known by Touch<br>
+                <span style="color: var(--ink-muted);">Born of blind trust · Tehran · Collection 01 Soon</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: #fff; border: 1px solid var(--hairline); border-radius: 3px; padding: 0.78rem 0.95rem;">
+            <span class="tag-pill" style="margin-block-end: 0.25rem;">6 VECTOR HIGHLIGHT COVERS · <span style="font-family: var(--font-fa); letter-spacing:0;">کاورهای وکتوری</span></span>
+            <div class="hl-row-6" style="margin-block: 0.5rem 0.55rem;">
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-green); color: var(--brand-white);"><svg viewBox="0 0 48 48"><path d="M10 30 Q24 14 38 30"/><line x1="8" y1="30" x2="40" y2="30"/><circle cx="24" cy="21" r="2.2"/></svg></div></div>
+                <span>SOON</span>
+              </div>
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-white); color: var(--brand-green);"><svg viewBox="0 0 48 48"><path d="M9 23 C14 31 34 31 39 23"/><line x1="15" y1="28.5" x2="13.5" y2="33"/><line x1="24" y1="30.5" x2="24" y2="35.5"/><line x1="33" y1="28.5" x2="34.5" y2="33"/></svg></div></div>
+                <span>STORY</span>
+              </div>
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-green); color: var(--brand-white);"><svg viewBox="0 0 48 48"><circle cx="20" cy="24" r="9.5"/><circle cx="29" cy="24" r="9.5"/></svg></div></div>
+                <span>COLL. 01</span>
+              </div>
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-white); color: var(--brand-green);"><svg viewBox="0 0 48 48"><path d="M16 33 L32 13"/><path d="M13 36 L18 35 L15 31 Z"/><path d="M22 36 C26 32 31 35 36 31"/></svg></div></div>
+                <span>CRAFT</span>
+              </div>
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-green); color: var(--brand-white);"><svg viewBox="0 0 48 48"><path d="M16 33 V22 A8 8 0 0 1 32 22 V33"/><line x1="13" y1="33" x2="35" y2="33"/><rect x="21" y="10" width="6" height="4" rx="1"/></svg></div></div>
+                <span>STABLE</span>
+              </div>
+              <div class="hl-mini">
+                <div class="hl-dot"><div class="hl-dot-in" style="background: var(--brand-white); color: var(--brand-green);"><svg viewBox="0 0 48 48"><rect x="11" y="15" width="26" height="18" rx="2"/><path d="M12 16 L24 25 L36 16"/></svg></div></div>
+                <span>ORDER</span>
+              </div>
+            </div>
+            <div class="fa" style="font-size: 0.69rem; color: var(--ink-muted); line-height: 1.72;">کاورهای یکدست تک‌خطی با تناوب سبز <span class="hex-ltr">#162B02</span> و سفید کتان <span class="hex-ltr">#F7F5F0</span> — هر هایلایت شامل ۴ تا ۵ اسلاید روایی با کپشن و هشتگ است.</div>
+          </div>
+
+          <div style="background: var(--surface-tint); border: 1px solid var(--hairline); border-radius: 3px; padding: 0.78rem 0.95rem; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.55rem;">
+            <div>
+              <span class="tag-pill" style="margin-block-end: 0.25rem;">REELS, VOICE &amp; HASHTAGS · <span style="font-family: var(--font-fa); letter-spacing:0;">ریلز و لحن نوشتار</span></span>
+              <div class="en" style="font-size: 0.69rem; line-height: 1.52;"><strong>Reels Signature:</strong> 9:16 24fps slow motion · Organic ASMR soundscape (horse exhale, leather creak, silver on ceramic) · Clean lower-third bilingual subtitle · Zero clickbait covers.</div>
+            </div>
+            <div class="fa" style="font-size: 0.69rem; color: var(--brand-black); line-height: 1.72;"><strong>لحن و صداگذاری:</strong> کپشن ۲ تا ۳ سطر فارسیِ شاعرانه + یک خط انگلیسی و ۶ تا ۸ هشتگ هدفمند. در ریلزها به‌جای موسیقی شلوغ، از صداهای طبیعی اصطبل و تک‌نت‌های آرام ویولنسل استفاده می‌شود.</div>
+            <div style="font-size: 0.65rem; color: var(--brand-green); padding-block-start: 0.45rem; border-block-start: 1px solid var(--hairline); font-family: var(--font-fa); direction: rtl;"><strong>هشتگ‌های پایه:</strong> <span class="hex-ltr">#SAORASilver</span> · #سائورا · #نقره_۹۲۵ · #نقره_به_روایت_دستها · <span class="hex-ltr">#SculpturalSilver</span></div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem;">
+          <div class="feed-6" aria-label="Curated Instagram grid rhythm">
+            <img src="assets/campaigns/cs/cs_01_teaser_video.jpg" alt="Coming soon 1">
+            <img src="assets/campaigns/cs/cs_02_coming_soon_card.jpg" alt="Coming soon card">
+            <img src="assets/campaigns/cs/cs_03_hands_blind_video.jpg" alt="Coming soon 2">
+            <img src="assets/campaigns/c3/c3_editorial_camp.jpg" alt="Riding camp">
+            <img src="assets/campaigns/c1/c1_prod_1_ring.jpg" alt="White-BG pause">
+            <img src="assets/campaigns/c2/c2_still_ceramics.jpg" alt="Tactile still life">
+          </div>
+          <div class="bi-2" style="gap: 0.8rem; background: #fff; border: 1px solid var(--hairline); border-radius: 3px; padding: 0.65rem 0.85rem;">
+            <div class="en" style="font-size: 0.68rem; color: var(--ink-muted);"><strong>3-Column Breathing Rhythm:</strong> Col 1 Warm Living Moment · Col 2 Pure White Packshot or <span class="hex-ltr">#162B02</span> Brand Card · Col 3 Tactile Material or Skin Study.</div>
+            <div class="fa" style="font-size: 0.69rem; color: var(--ink-muted); line-height: 1.7;"><strong>ریتم سه‌ستونه:</strong> ستون ۱ لحظهٔ زنده · ستون ۲ تنفس سفید یا کارت سبز <span class="hex-ltr">#162B02</span> · ستون ۳ مطالعهٔ بافت و دست.</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="s-foot">
+        <span>SAORA SILVER · Instagram Flagship</span>
+        <span class="fa-f">استاندارد صفحهٔ اینستاگرام و هایلایت‌ها</span>
+        <span>11 / 12</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SLIDE 12: BACK COVER (OBSIDIAN BLACK) ==================== -->
+    <section class="slide slide--obsidian" id="s12" aria-label="Back Cover">
+      <div class="cover-frame" style="border-color: rgba(184, 176, 162, 0.28);" aria-hidden="true"></div>
+      <div class="cover-top">
+        <span>SAORA SILVER · BRAND ASSET INVENTORY</span>
+        <span style="font-family: var(--font-fa); letter-spacing: 0; text-transform: none; font-size: 0.76rem;">پکیج کامل فایل‌های برند</span>
+      </div>
+
+      <div style="display: grid; place-items: center; text-align: center; gap: 1.1rem; z-index: 2;">
+        <img src="assets/brand/saora-monogram-ivory.png" alt="SAORA Monogram" style="inline-size: 40mm; block-size: auto;">
+        <div>
+          <div style="font-family: var(--font-serif); font-size: 2.25rem; letter-spacing: 0.26em; font-weight: 300;">SAORA SILVER</div>
+          <div style="font-family: var(--font-fa); font-size: 1rem; color: var(--brand-stone); margin-block-start: 0.3rem; font-weight: 300;">نقره، به روایتِ دست‌ها · آفریده از لمس و اعتمادِ نادیده</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; inline-size: 84%; margin-block-start: 0.7rem;">
+          <div style="border: 1px solid rgba(184,176,162,0.28); padding: 0.78rem 0.75rem; border-radius: 2px; display: grid; justify-items: center; gap: 0.35rem;">
+            <span style="inline-size: 14px; block-size: 14px; border-radius: 50%; background: #162B02; border: 1px solid rgba(247,245,240,0.45);"></span>
+            <div style="font-size: 0.58rem; letter-spacing: 0.16em; color: var(--brand-stone);">PRIMARY GREEN</div>
+            <div class="hex-ltr" style="font-size: 0.96rem; letter-spacing: 0.1em; font-weight: 400; color: var(--brand-white);">#162B02</div>
+          </div>
+          <div style="border: 1px solid rgba(184,176,162,0.28); padding: 0.78rem 0.75rem; border-radius: 2px; display: grid; justify-items: center; gap: 0.35rem;">
+            <span style="inline-size: 14px; block-size: 14px; border-radius: 50%; background: #F7F5F0;"></span>
+            <div style="font-size: 0.58rem; letter-spacing: 0.16em; color: var(--brand-stone);">ALABASTER WHITE</div>
+            <div class="hex-ltr" style="font-size: 0.96rem; letter-spacing: 0.1em; font-weight: 400; color: var(--brand-white);">#F7F5F0</div>
+          </div>
+          <div style="border: 1px solid rgba(184,176,162,0.28); padding: 0.78rem 0.75rem; border-radius: 2px; display: grid; justify-items: center; gap: 0.35rem;">
+            <span style="inline-size: 14px; block-size: 14px; border-radius: 50%; background: #121411; border: 1px solid rgba(184,176,162,0.55);"></span>
+            <div style="font-size: 0.58rem; letter-spacing: 0.16em; color: var(--brand-stone);">OBSIDIAN BLACK</div>
+            <div class="hex-ltr" style="font-size: 0.96rem; letter-spacing: 0.1em; font-weight: 400; color: var(--brand-white);">#121411</div>
+          </div>
+          <div style="border: 1px solid rgba(184,176,162,0.28); padding: 0.78rem 0.75rem; border-radius: 2px; display: grid; justify-items: center; gap: 0.35rem;">
+            <span style="inline-size: 14px; block-size: 14px; border-radius: 50%; background: #B8B0A2;"></span>
+            <div style="font-size: 0.58rem; letter-spacing: 0.16em; color: var(--brand-stone);">STERLING STONE</div>
+            <div class="hex-ltr" style="font-size: 0.96rem; letter-spacing: 0.1em; font-weight: 400; color: var(--brand-white);">#B8B0A2</div>
+          </div>
+        </div>
+
+        <div style="font-size: 0.68rem; letter-spacing: 0.12em; color: rgba(247,245,240,0.68); margin-block-start: 0.3rem;">
+          INCLUDED KIT: MASTER MONOGRAMS (PNG) · CORMORANT GARAMOND + INTER + VAZIRMATN (FREE TTF) · LANDSCAPE PDF · LIVE SANDBOX
+        </div>
+      </div>
+
+      <div class="cover-bottom">
+        <span>@SAORASTUDIOJEW · TEHRAN</span>
+        <span>12 / 12 · END OF MANUAL</span>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

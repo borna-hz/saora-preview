@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SAORA SILVER (@saorastudiojew) — Creative Direction &amp; Instagram Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #162B02;
+      --olive-deep: #0F1F01;
+      --ivory: #F7F5F0;
+      --parchment: #EFECE5;
+      --silver: #C9CBC8;
+      --espresso: #121411;
+      --basalt: #121411;
+      --clay: #B8B0A2;
+
+      --ig-bg: #FFFFFF;
+      --ig-surface: #FAFAFA;
+      --ig-border: #E6E3DC;
+      --ig-text: #121411;
+      --ig-muted: #5F6359;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: #EAE6DD;
+      color: var(--ig-text);
+      scrollbar-gutter: stable;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      min-block-size: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-inline-size: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* ================= CLIENT PORTAL TOP BAR ================= */
+    .studio-bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 30;
+      background: rgba(22, 43, 2, 0.97);
+      color: var(--ivory);
+      backdrop-filter: blur(12px);
+      border-block-end: 1px solid rgba(250, 248, 243, 0.14);
+      padding-block: 0.7rem;
+      padding-inline: clamp(0.85rem, 2.5vw, 2rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 0.65rem 1.25rem;
+    }
+
+    .studio-id {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .studio-id img {
+      inline-size: 28px;
+      block-size: 28px;
+      object-fit: contain;
+    }
+
+    .studio-title {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .studio-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 248, 243, 0.75);
+    }
+
+    .studio-links {
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: var(--ivory);
+      background: rgba(250, 248, 243, 0.1);
+      border: 1px solid rgba(250, 248, 243, 0.24);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .studio-pill:hover { background: rgba(250, 248, 243, 0.22); }
+
+    .studio-pill[aria-pressed="true"] {
+      background: var(--ivory);
+      color: var(--olive);
+      border-color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .studio-pill--cta {
+      background: var(--ivory);
+      color: var(--olive);
+      border-color: var(--ivory);
+      font-weight: 600;
+      font-family: var(--font-fa);
+    }
+
+    .studio-pill--cta:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* ================= CLIENT JOURNEY BANNER ================= */
+    .client-banner {
+      inline-size: min(935px, calc(100% - 1.5rem));
+      margin: 1rem auto 0.25rem;
+      background: var(--ivory);
+      border: 1px solid rgba(74, 81, 65, 0.2);
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .client-banner-copy {
+      direction: rtl;
+      text-align: start;
+      font-family: var(--font-fa);
+      font-size: 0.82rem;
+      color: var(--espresso);
+      line-height: 1.7;
+    }
+
+    .client-banner-copy strong { color: var(--olive); }
+
+    .banner-cta {
+      text-decoration: none;
+      background: var(--olive);
+      color: var(--ivory);
+      font-family: var(--font-fa);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s;
+    }
+
+    .banner-cta:hover { background: var(--olive-deep); }
+
+    /* ================= CAMPAIGN FILTER STRIP ================= */
+    .filter-strip {
+      inline-size: min(980px, 100%);
+      margin-inline: auto;
+      padding-block: 0.75rem 0.65rem;
+      padding-inline: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      flex-wrap: balance;
+      align-items: center;
+      justify-content: center;
+      gap: 0.42rem;
+    }
+
+    .filter-btn {
+      font-size: 0.76rem;
+      color: var(--olive);
+      background: rgba(250, 248, 243, 0.8);
+      border: 1px solid rgba(74, 81, 65, 0.2);
+      border-radius: 999px;
+      padding: 0.4rem 0.88rem;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover { background: var(--ivory); border-color: var(--olive); }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--olive);
+      color: var(--ivory);
+      border-color: var(--olive);
+      font-weight: 500;
+    }
+
+    /* ================= SANDBOX STAGE ================= */
+    .stage {
+      padding-block: 0.35rem 3rem;
+      padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+      display: grid;
+      justify-items: center;
+    }
+
+    .ig-shell {
+      inline-size: min(935px, 100%);
+      background: var(--ig-bg);
+      border: 1px solid var(--ig-border);
+      border-radius: 14px;
+      box-shadow: 0 24px 56px rgba(28, 29, 26, 0.08);
+      overflow: clip;
+      transition: inline-size 0.28s ease;
+      container: ig / inline-size;
+    }
+
+    .ig-shell[data-view="mobile"] {
+      inline-size: min(430px, 100%);
+      border-radius: 34px;
+      border: 8px solid #1E201C;
+      box-shadow: 0 32px 72px rgba(28, 29, 26, 0.18);
+    }
+
+    .mobile-chrome {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1.25rem 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ig-text);
+      border-block-end: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .ig-shell[data-view="mobile"] .mobile-chrome { display: flex; }
+
+    /* ================= PROFILE HEADER ================= */
+    .ig-header {
+      padding-block: clamp(1.25rem, 3cqi, 2.25rem) clamp(0.9rem, 2cqi, 1.4rem);
+      padding-inline: clamp(1rem, 4cqi, 2.75rem);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem clamp(1.25rem, 4cqi, 3.25rem);
+      align-items: center;
+    }
+
+    @container ig (inline-size < 560px) {
+      .ig-header { gap: 0.75rem 1.15rem; padding-inline: 1rem; }
+    }
+
+    .avatar-ring {
+      padding: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #162B02 0%, #B8B0A2 55%, #121411 100%);
+      border: none;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .avatar-ring:hover { transform: scale(1.03); }
+
+    .avatar-ring img {
+      inline-size: clamp(78px, 15cqi, 146px);
+      block-size: clamp(78px, 15cqi, 146px);
+      border-radius: 50%;
+      border: 3px solid #fff;
+      object-fit: cover;
+    }
+
+    .profile-meta { display: grid; gap: 0.72rem; min-inline-size: 0; }
+
+    .profile-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1rem;
+    }
+
+    .handle {
+      margin: 0;
+      font-size: clamp(1.12rem, 1rem + 0.5cqi, 1.32rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-concept {
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--parchment);
+      color: var(--olive);
+      border: 1px solid rgba(74, 81, 65, 0.2);
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .profile-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+    .ig-btn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 8px;
+      padding: 0.42rem 1rem;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .ig-btn--primary { background: var(--olive); color: var(--ivory); }
+    .ig-btn--primary:hover { background: var(--olive-deep); }
+    .ig-btn--primary[aria-pressed="true"] {
+      background: var(--parchment);
+      color: var(--ig-text);
+      border-color: var(--ig-border);
+    }
+
+    .ig-btn--secondary { background: #F1F0EC; color: var(--ig-text); }
+    .ig-btn--secondary:hover { background: #E7E4DC; }
+
+    .stats {
+      display: flex;
+      gap: clamp(1rem, 3.5cqi, 2.25rem);
+      font-size: 0.88rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stats strong { font-weight: 600; }
+
+    .bio { font-size: 0.86rem; line-height: 1.55; color: var(--ig-text); display: grid; gap: 0.1rem; }
+    .bio-name { font-weight: 600; letter-spacing: 0.06em; font-size: 0.82rem; }
+    .bio-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: start;
+      color: var(--olive);
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+    .bio-muted { color: var(--ig-muted); }
+
+    @container ig (inline-size < 560px) {
+      .bio { grid-column: 1 / -1; }
+      .profile-actions { grid-column: 1 / -1; }
+      .ig-btn { flex: 1 1 auto; text-align: center; }
+    }
+
+    /* ================= VECTOR STORY HIGHLIGHTS ================= */
+    .highlights-wrap {
+      padding-block: 0.45rem 1.35rem;
+      padding-inline: clamp(0.85rem, 4cqi, 2.75rem);
+    }
+
+    .highlights-hint {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--ig-muted);
+      margin-block-end: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .highlights-hint .fa { font-family: var(--font-fa); direction: rtl; letter-spacing: 0; }
+
+    .highlights {
+      display: flex;
+      gap: clamp(0.95rem, 2.8cqi, 2.1rem);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding-block: 0.15rem;
+    }
+
+    .highlights::-webkit-scrollbar { display: none; }
+
+    .hl-btn {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      padding: 0;
+      display: grid;
+      justify-items: center;
+      gap: 0.42rem;
+      color: var(--ig-text);
+      transition: transform 0.18s ease;
+    }
+
+    .hl-btn:hover { transform: translateY(-2px); }
+
+    .hl-ring {
+      inline-size: clamp(66px, 9.4cqi, 82px);
+      block-size: clamp(66px, 9.4cqi, 82px);
+      border-radius: 50%;
+      padding: 3px;
+      border: 1.5px solid rgba(74, 81, 65, 0.4);
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: #fff;
+    }
+
+    .hl-core {
+      inline-size: 100%;
+      block-size: 100%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .hl-btn:hover .hl-core { transform: scale(0.96); }
+
+    .hl-core--olive { background: var(--olive); color: var(--ivory); }
+    .hl-core--ivory { background: var(--ivory); color: var(--olive); border: 1px solid rgba(74, 81, 65, 0.16); }
+
+    .hl-core svg {
+      inline-size: 54%;
+      block-size: 54%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hl-count {
+      position: absolute;
+      inset-block-end: -2px;
+      inset-inline-end: -2px;
+      background: var(--espresso);
+      color: var(--ivory);
+      font-size: 0.62rem;
+      font-weight: 600;
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .hl-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ig-text);
+      line-height: 1.15;
+    }
+
+    .hl-label-fa {
+      font-family: var(--font-fa);
+      font-size: 0.68rem;
+      color: var(--ig-muted);
+      margin-block-start: -0.25rem;
+    }
+
+    /* ================= PROFILE TABS ================= */
+    .ig-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block-start: 1px solid var(--ig-border);
+      border-block-end: 1px solid var(--ig-border);
+    }
+
+    .ig-tab {
+      background: none;
+      border: none;
+      border-block-start: 2px solid transparent;
+      margin-block-start: -1px;
+      padding-block: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ig-muted);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .ig-tab[aria-selected="true"] {
+      color: var(--olive);
+      border-block-start-color: var(--olive);
+      font-weight: 600;
+    }
+
+    .ig-tab svg { inline-size: 15px; block-size: 15px; }
+
+    /* ================= 3-COLUMN FEED GRID ================= */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      background: var(--ig-bg);
+    }
+
+    .feed-grid--reels .tile { aspect-ratio: 9 / 16; }
+
+    .tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--parchment);
+      border: none;
+      padding: 0;
+      overflow: clip;
+      display: block;
+      inline-size: 100%;
+      text-align: start;
+    }
+
+    .tile img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tile:hover img { transform: scale(1.035); }
+
+    .tile-badges {
+      position: absolute;
+      inset-block-start: 0.55rem;
+      inset-inline-end: 0.55rem;
+      display: flex;
+      gap: 0.3rem;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .tile-icon {
+      inline-size: 24px;
+      block-size: 24px;
+      border-radius: 50%;
+      background: rgba(28, 29, 26, 0.56);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .tile-icon svg { inline-size: 13px; block-size: 13px; }
+
+    .tile-camp-tag {
+      position: absolute;
+      inset-block-start: 0.55rem;
+      inset-inline-start: 0.55rem;
+      font-size: 0.61rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(250, 248, 243, 0.9);
+      color: var(--olive);
+      padding: 0.16rem 0.44rem;
+      border-radius: 3px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    .tile-camp-tag--cs {
+      background: rgba(22, 43, 2, 0.94);
+      color: var(--ivory);
+    }
+
+    .tile-hover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28, 29, 26, 0.74) 0%, rgba(28, 29, 26, 0.16) 45%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.75rem;
+      color: var(--ivory);
+    }
+
+    .tile:hover .tile-hover,
+    .tile:focus-visible .tile-hover { opacity: 1; }
+
+    .tile-hover-title { font-family: var(--font-serif); font-size: 0.98rem; line-height: 1.2; font-weight: 500; }
+    .tile-hover-fa { font-family: var(--font-fa); direction: rtl; font-size: 0.74rem; opacity: 0.92; margin-block-start: 0.15rem; }
+
+    .reel-views {
+      position: absolute;
+      inset-block-end: 0.55rem;
+      inset-inline-start: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    /* ================= NATIVE MODAL DIALOGS ================= */
+    dialog:modal {
+      overscroll-behavior: contain;
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-inline-size: min(1060px, 95dvw);
+      max-block-size: 92dvh;
+      inline-size: 100%;
+      color: var(--ig-text);
+    }
+
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background: rgba(20, 22, 18, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .post-modal-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: clip;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      max-block-size: 90dvh;
+    }
+
+    @media (max-width: 800px) {
+      .post-modal-card {
+        grid-template-columns: 1fr;
+        max-block-size: 92dvh;
+        overflow-y: auto;
+      }
+    }
+
+    /* Carousel inside Post Modal */
+    .carousel {
+      position: relative;
+      background: #141512;
+      display: grid;
+      place-items: center;
+      min-block-size: 360px;
+      overflow: clip;
+    }
+
+    .carousel-track {
+      inline-size: 100%;
+      block-size: 100%;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) { .carousel-track { scroll-behavior: smooth; } }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: #141512;
+    }
+
+    .carousel-slide img {
+      inline-size: 100%;
+      max-block-size: 82dvh;
+      object-fit: contain;
+      background: #141512;
+    }
+
+    .carousel-slide--white { background: #FFFFFF; }
+    .carousel-slide--white img { background: #FFFFFF; }
+
+    /* Reel Cinema Preview */
+    .reel-cinema {
+      position: relative;
+      inline-size: 100%;
+      aspect-ratio: 9 / 16;
+      max-block-size: 82dvh;
+      overflow: clip;
+      background: #0F100D;
+    }
+
+    .reel-cinema video,
+    .reel-cinema img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-slide video {
+      inline-size: 100%;
+      max-block-size: 82dvh;
+      object-fit: contain;
+      background: #0F100D;
+      display: block;
+    }
+
+    .reel-subtitle {
+      position: absolute;
+      inset-inline: 1.25rem;
+      inset-block-end: 3.6rem;
+      text-align: center;
+      color: var(--ivory);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
+
+    .reel-subtitle .fa { font-family: var(--font-fa); direction: rtl; font-size: 1rem; display: block; margin-block-end: 0.2rem; }
+    .reel-subtitle .en { font-family: var(--font-serif); font-style: italic; font-size: 0.98rem; opacity: 0.94; }
+
+    .reel-controls {
+      position: absolute;
+      inset-inline: 1rem;
+      inset-block-end: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .reel-chip {
+      background: rgba(20, 22, 18, 0.74);
+      backdrop-filter: blur(6px);
+      color: var(--ivory);
+      border: 1px solid rgba(250, 248, 243, 0.24);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.7rem;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 0.65rem;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .carousel-btn {
+      pointer-events: auto;
+      touch-action: manipulation;
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(24, 26, 22, 0.66);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .carousel-btn:hover { background: rgba(24, 26, 22, 0.88); }
+    .carousel-btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+    .carousel-markers {
+      position: absolute;
+      inset-block-end: 0.75rem;
+      inset-inline: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.25rem;
+      z-index: 4;
+    }
+
+    .carousel-markers button {
+      inline-size: 24px;
+      block-size: 24px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .carousel-markers button::before {
+      content: "";
+      inline-size: 7px;
+      block-size: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(28, 29, 26, 0.35);
+      transition: all 0.18s ease;
+    }
+
+    .carousel-markers button[aria-current="true"]::before {
+      inline-size: 18px;
+      background: var(--ivory);
+      border-color: var(--olive);
+    }
+
+    /* Post Sidebar */
+    .post-side {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: #fff;
+      border-inline-start: 1px solid var(--ig-border);
+      max-block-size: 90dvh;
+    }
+
+    .post-side-head {
+      padding: 0.85rem 1.15rem;
+      border-block-end: 1px solid var(--ig-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .post-author { display: flex; align-items: center; gap: 0.65rem; }
+    .post-author img { inline-size: 34px; block-size: 34px; border-radius: 50%; }
+    .post-author strong { font-size: 0.86rem; display: block; }
+    .post-author span { font-size: 0.72rem; color: var(--ig-muted); }
+
+    .close-btn {
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--ig-border);
+      background: var(--ig-surface);
+      color: var(--ig-text);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover { background: var(--parchment); }
+
+    .post-body {
+      padding: 1.1rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: grid;
+      gap: 0.85rem;
+      align-content: start;
+    }
+
+    .post-camp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      background: var(--parchment);
+      padding: 0.24rem 0.6rem;
+      border-radius: 4px;
+      justify-self: start;
+      font-weight: 600;
+    }
+
+    .caption-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: start;
+      font-size: 0.88rem;
+      line-height: 1.88;
+      color: var(--ig-text);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .caption-en {
+      font-size: 0.82rem;
+      line-height: 1.62;
+      color: var(--ig-muted);
+      white-space: pre-line;
+      margin: 0;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px solid var(--ig-border);
+    }
+
+    .hashtags-box {
+      background: #F7F5F0;
+      border: 1px solid var(--ig-border);
+      border-radius: 6px;
+      padding: 0.6rem 0.78rem;
+      font-size: 0.74rem;
+      line-height: 1.75;
+      color: var(--olive);
+      font-family: var(--font-fa);
+      word-break: break-word;
+    }
+
+    .sku-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+    .sku-chip {
+      font-size: 0.71rem;
+      background: #F4F2EC;
+      color: var(--espresso);
+      border: 1px solid var(--ig-border);
+      border-radius: 999px;
+      padding: 0.18rem 0.58rem;
+    }
+
+    .cd-notes {
+      background: var(--ivory);
+      border: 1px solid rgba(74, 81, 65, 0.2);
+      border-radius: 6px;
+      padding: 0.7rem 0.88rem;
+      font-size: 0.77rem;
+      color: var(--espresso);
+    }
+
+    .cd-notes summary { cursor: pointer; font-weight: 600; color: var(--olive); letter-spacing: 0.04em; }
+    .cd-notes p { margin: 0.48rem 0 0; line-height: 1.58; }
+
+    .post-foot {
+      padding: 0.75rem 1.15rem;
+      border-block-start: 1px solid var(--ig-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ig-action-row { display: flex; gap: 0.65rem; }
+
+    .icon-toggle {
+      background: none;
+      border: none;
+      padding: 0.25rem;
+      color: var(--ig-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    .icon-toggle[aria-pressed="true"] { color: #B44335; }
+
+    /* ================= RICH MULTI-SLIDE STORY VIEWER WITH CAPTION & HASHTAGS ================= */
+    #storyDialog:modal {
+      max-inline-size: min(860px, 95dvw);
+      max-block-size: 92dvh;
+    }
+
+    .story-shell {
+      display: grid;
+      grid-template-columns: minmax(290px, 390px) minmax(260px, 1fr);
+      background: #1A1B18;
+      border-radius: 14px;
+      overflow: clip;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.55);
+      max-block-size: 90dvh;
+    }
+
+    @media (max-width: 760px) {
+      .story-shell {
+        grid-template-columns: 1fr;
+        max-block-size: 92dvh;
+        overflow-y: auto;
+      }
+    }
+
+    .story-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      max-block-size: 86dvh;
+      inline-size: 100%;
+      background: #141512;
+      overflow: clip;
+    }
+
+    .story-frame img.story-bg {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .story-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20,22,18,0.68) 0%, transparent 28%, transparent 52%, rgba(20,22,18,0.86) 100%);
+      pointer-events: none;
+    }
+
+    .story-top {
+      position: absolute;
+      inset-block-start: 0.75rem;
+      inset-inline: 0.75rem;
+      display: grid;
+      gap: 0.55rem;
+      z-index: 4;
+    }
+
+    .story-bars { display: flex; gap: 4px; }
+
+    .story-bar {
+      flex: 1;
+      block-size: 2.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      overflow: clip;
+    }
+
+    .story-bar > span { display: block; block-size: 100%; inline-size: 0%; background: #fff; }
+    .story-bar.is-done > span { inline-size: 100%; }
+    .story-bar.is-active > span { inline-size: 100%; transition: inline-size 6.2s linear; }
+
+    .story-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .story-head-id {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .story-head-id img {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .story-overlay-copy {
+      position: absolute;
+      inset-inline: 1.25rem;
+      inset-block-end: 1.75rem;
+      z-index: 4;
+      color: var(--ivory);
+      text-align: center;
+      display: grid;
+      gap: 0.42rem;
+      pointer-events: none;
+    }
+
+    .story-kicker { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
+    .story-headline-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.62;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+    .story-headline-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      opacity: 0.94;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+    .story-sticker {
+      justify-self: center;
+      margin-block-start: 0.25rem;
+      background: rgba(250, 248, 243, 0.92);
+      color: var(--olive);
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .story-nav {
+      position: absolute;
+      inset-block: 4rem 1.5rem;
+      inset-inline: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      z-index: 3;
+    }
+
+    .story-nav button { background: transparent; border: none; color: transparent; }
+
+    /* Story Companion Editorial & Hashtag Panel */
+    .story-meta-panel {
+      background: var(--ivory);
+      color: var(--ig-text);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-block-size: 86dvh;
+    }
+
+    .story-meta-head {
+      padding: 0.9rem 1.15rem;
+      background: var(--olive);
+      color: var(--ivory);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .story-meta-head h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+    }
+
+    .story-meta-body {
+      padding: 1.1rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: grid;
+      gap: 0.85rem;
+      align-content: start;
+    }
+
+    .story-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .story-pill {
+      font-size: 0.68rem;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 81, 65, 0.25);
+      background: #fff;
+      color: var(--olive);
+    }
+
+    .story-pill[aria-current="true"] {
+      background: var(--olive);
+      color: var(--ivory);
+      border-color: var(--olive);
+    }
+
+    .story-meta-foot {
+      padding: 0.75rem 1.15rem;
+      border-block-start: 1px solid var(--ig-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+    }
+
+    .sandbox-footer {
+      text-align: center;
+      padding: 1.35rem 1.25rem;
+      font-size: 0.76rem;
+      color: var(--ig-muted);
+      border-block-start: 1px solid var(--ig-border);
+      background: var(--ig-surface);
+      display: grid;
+      gap: 0.55rem;
+      justify-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CLIENT PRESENTATION BAR -->
+  <header class="studio-bar">
+    <div class="studio-id">
+      <img src="assets/brand/saora-monogram-ivory.png" alt="SAORA Monogram">
+      <div>
+        <div class="studio-title">SAORA SILVER · Instagram Sandbox</div>
+        <div class="studio-sub">Pre-Launch Teasers + 3 Campaigns · 26 Curated Stories · Client Review Portal</div>
+      </div>
+    </div>
+
+    <div class="studio-links">
+      <button type="button" class="studio-pill" id="toggleMobileBtn" aria-pressed="false">Mobile View</button>
+      <a class="studio-pill" href="guideline.html">Visual Guideline (EN/FA)</a>
+      <a class="studio-pill" href="creative-direction.html">Creative Direction (EN/FA)</a>
+    </div>
+  </header>
+
+  <!-- CAMPAIGN FILTER STRIP -->
+  <nav class="filter-strip" aria-label="Filter Instagram Grid by Campaign">
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Full Launch Grid (18)</button>
+    <button type="button" class="filter-btn" data-filter="cs" aria-pressed="false">00 · Coming Soon (3)</button>
+    <button type="button" class="filter-btn" data-filter="c1" aria-pressed="false">01 · The Unseen Touch</button>
+    <button type="button" class="filter-btn" data-filter="c2" aria-pressed="false">02 · Narrated by Hands</button>
+    <button type="button" class="filter-btn" data-filter="c3" aria-pressed="false">03 · Stable to Evening</button>
+    <button type="button" class="filter-btn" data-filter="packshot" aria-pressed="false">White-BG Product Posts</button>
+  </nav>
+
+  <!-- INSTAGRAM SANDBOX SHELL -->
+  <main class="stage">
+    <section class="ig-shell" id="igShell" data-view="desktop" aria-label="SAORA Instagram Profile Preview">
+      <div class="mobile-chrome" aria-hidden="true">
+        <span>9:41</span>
+        <span>@saorastudiojew</span>
+        <span>5G · 100%</span>
+      </div>
+
+      <!-- PROFILE HEADER -->
+      <header class="ig-header">
+        <button type="button" class="avatar-ring" id="avatarStoryBtn" aria-label="Open SAORA Coming Soon Stories">
+          <img src="assets/brand/saora-avatar-olive.png" alt="SAORA SILVER official avatar">
+        </button>
+
+        <div class="profile-meta">
+          <div class="profile-top">
+            <h1 class="handle">saorastudiojew</h1>
+            <span class="badge-concept">Launch Preview</span>
+            <div class="profile-actions">
+              <button type="button" class="ig-btn ig-btn--primary" id="followBtn" aria-pressed="false">Follow</button>
+              <button type="button" class="ig-btn ig-btn--secondary" id="openStoryDirectBtn">Watch Highlights (26)</button>
+            </div>
+          </div>
+
+          <ul class="stats">
+            <li><strong id="postCountStat">18</strong> posts</li>
+            <li><strong>1,420</strong> followers</li>
+            <li><strong>24</strong> following</li>
+          </ul>
+
+          <div class="bio">
+            <span class="bio-name">SAORA SILVER</span>
+            <span class="bio-fa">نقره، به روایتِ دست‌ها</span>
+            <span>Sculpted 925 Silver · Known by Touch</span>
+            <span class="bio-muted">Born of blind trust · Tehran</span>
+            <span>Collection 01 — Coming Soon</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- BESPOKE VECTOR STORY HIGHLIGHTS (6 STRATEGIC CATEGORIES · 26 SLIDES) -->
+      <div class="highlights-wrap">
+        <div class="highlights-hint">
+          <span>STORY HIGHLIGHTS · VECTOR ICON SYSTEM (CLICK ANY HIGHLIGHT FOR FULL SLIDES, CAPTIONS &amp; HASHTAGS)</span>
+          <span class="fa">۶ هایلایت ساختارمند با کاور وکتوری · ۲۶ اسلاید کامل</span>
+        </div>
+        <div class="highlights" id="highlightsRow" aria-label="Story Highlights"></div>
+      </div>
+
+      <!-- PROFILE TABS -->
+      <div class="ig-tabs" role="tablist" aria-label="Instagram Profile Sections">
+        <button type="button" class="ig-tab" role="tab" id="tabPosts" aria-selected="true" data-tab="posts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Posts (18)</span>
+        </button>
+        <button type="button" class="ig-tab" role="tab" id="tabReels" aria-selected="false" data-tab="reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
+          <span>Reels (5)</span>
+        </button>
+        <button type="button" class="ig-tab" role="tab" id="tabCatalog" aria-selected="false" data-tab="catalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>925 SKUs (9)</span>
+        </button>
+      </div>
+
+      <!-- DYNAMIC FEED GRID -->
+      <div class="feed-grid" id="feedGrid" role="tabpanel" aria-labelledby="tabPosts"></div>
+
+      <footer class="sandbox-footer">
+        <span>SAORA SILVER · @saorastudiojew · Interactive Launch Creative Direction Preview</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- POST / CAROUSEL / REEL MODAL DIALOG -->
+  <dialog id="postDialog" closedby="any" aria-labelledby="postDialogTitle">
+    <div class="post-modal-card">
+      <section class="carousel" id="modalCarousel" aria-roledescription="carousel" aria-label="Post media slides">
+        <div class="carousel-controls" id="carouselControls">
+          <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous slide">‹</button>
+          <button type="button" class="carousel-btn" data-direction="next" aria-label="Next slide">›</button>
+        </div>
+        <div class="carousel-track" id="carouselTrack" tabindex="0" role="group" aria-label="Slides"></div>
+        <p class="visually-hidden" id="carouselStatus" role="status" aria-live="polite"></p>
+        <nav class="carousel-markers" id="carouselMarkers" aria-label="Choose a slide"></nav>
+      </section>
+
+      <aside class="post-side">
+        <header class="post-side-head">
+          <div class="post-author">
+            <img src="assets/brand/saora-avatar-olive.png" alt="SAORA avatar">
+            <div>
+              <strong id="postDialogTitle">saorastudiojew</strong>
+              <span id="postDialogMeta">Tehran · Collection 01</span>
+            </div>
+          </div>
+          <button type="button" class="close-btn" id="closePostBtn" aria-label="Close post">×</button>
+        </header>
+
+        <div class="post-body">
+          <span class="post-camp-pill" id="postCampBadge">Campaign</span>
+          <p class="caption-fa" id="postCaptionFa"></p>
+          <p class="caption-en" id="postCaptionEn"></p>
+          <div class="hashtags-box" id="postHashtags"></div>
+          <div class="sku-list" id="postSkus"></div>
+          <details class="cd-notes" open>
+            <summary>Creative Direction Note · یادداشت کارگردانی</summary>
+            <p id="postNotes"></p>
+          </details>
+        </div>
+
+        <footer class="post-foot">
+          <div class="ig-action-row">
+            <button type="button" class="icon-toggle" id="likeBtn" aria-pressed="false" aria-label="Like post">
+              <span>♡</span><span id="likeCount">284</span>
+            </button>
+            <button type="button" class="icon-toggle" id="saveBtn" aria-pressed="false" aria-label="Save post">
+              <span>Save</span>
+            </button>
+          </div>
+          <span style="font-size: 0.72rem; color: var(--ig-muted);" id="postTypeLabel">3:4 Editorial</span>
+        </footer>
+      </aside>
+    </div>
+  </dialog>
+
+  <!-- MULTI-SLIDE HIGHLIGHT STORY VIEWER + CAPTION & HASHTAGS PANEL -->
+  <dialog id="storyDialog" closedby="any" aria-labelledby="storyPanelTitle">
+    <div class="story-shell">
+      <div class="story-frame">
+        <img class="story-bg" id="storyImg" src="" alt="Story slide">
+        <div class="story-scrim"></div>
+        <div class="story-top">
+          <div class="story-bars" id="storyBars"></div>
+          <div class="story-head-row">
+            <div class="story-head-id">
+              <img src="assets/brand/saora-avatar-olive.png" alt="SAORA">
+              <span id="storyTitle">saorastudiojew</span>
+              <span id="storyCounter" style="opacity: 0.75; font-size: 0.72rem;">1 / 5</span>
+            </div>
+            <button type="button" class="close-btn" id="closeStoryBtn" aria-label="Close stories" style="background: rgba(20,22,18,0.55); color: #fff; border-color: rgba(255,255,255,0.28);">×</button>
+          </div>
+        </div>
+
+        <div class="story-nav">
+          <button type="button" id="storyPrevBtn" aria-label="Previous story slide">Prev</button>
+          <button type="button" id="storyNextBtn" aria-label="Next story slide">Next</button>
+        </div>
+
+        <div class="story-overlay-copy">
+          <span class="story-kicker" id="storyKicker"></span>
+          <span class="story-headline-fa" id="storyFa"></span>
+          <span class="story-headline-en" id="storyEn"></span>
+          <span class="story-sticker" id="storySticker"></span>
+        </div>
+      </div>
+
+      <aside class="story-meta-panel">
+        <header class="story-meta-head">
+          <h1 id="storyPanelTitle">STORY · روایت</h1>
+          <span id="storySlideTag" style="font-size: 0.72rem; opacity: 0.85;">Slide 1 of 5</span>
+        </header>
+
+        <div class="story-meta-body">
+          <div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin-block-end: 0.35rem; font-weight: 600;">HIGHLIGHT CATEGORIES</div>
+            <div class="story-switcher" id="storySwitcher"></div>
+          </div>
+
+          <div class="cd-notes" style="background: #fff;">
+            <strong style="color: var(--olive); font-size: 0.76rem; display: block; margin-block-end: 0.35rem;">Highlight Purpose · منطق این هایلایت</strong>
+            <p id="storyHighlightLogic" style="margin: 0; font-family: var(--font-fa); direction: rtl; font-size: 0.79rem; line-height: 1.75;"></p>
+          </div>
+
+          <div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin-block-end: 0.3rem; font-weight: 600;">STORY COPY &amp; CAPTION · متن و کپشن اسلاید</div>
+            <p class="caption-fa" id="storyCaptionFa" style="font-size: 0.84rem;"></p>
+            <p class="caption-en" id="storyCaptionEn" style="font-size: 0.78rem; margin-block-start: 0.45rem;"></p>
+          </div>
+
+          <div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--clay); margin-block-end: 0.3rem; font-weight: 600;">CURATED HASHTAGS · هشتگ‌های اسلاید</div>
+            <div class="hashtags-box" id="storyHashtags"></div>
+          </div>
+        </div>
+
+        <footer class="story-meta-foot">
+          <button type="button" class="ig-btn ig-btn--secondary" id="storyPrevFootBtn">‹ Prev Slide</button>
+          <button type="button" class="ig-btn ig-btn--secondary" id="storyPauseBtn">Pause</button>
+          <button type="button" class="ig-btn ig-btn--primary" id="storyNextFootBtn">Next Slide ›</button>
+        </footer>
+      </aside>
+    </div>
+  </dialog>
+
+  <script>
+    // ================= 6 STRUCTURED HIGHLIGHTS WITH BESPOKE MINIMALIST VECTOR COVERS (26 SLIDES) =================
+    const HIGHLIGHTS = [
+      {
+        id: 'h_coming',
+        label: 'COMING SOON',
+        labelFa: 'به‌زودی',
+        tone: 'olive',
+        logic: 'ایجاد کنجکاوی پیش از لانچ و جمع‌آوری لیست انتظار (Waitlist) پیش از رونمایی کامل کالکشن اول.',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30 Q24 14 38 30"/><line x1="8" y1="30" x2="40" y2="30"/><circle cx="24" cy="21" r="2.2"/><path d="M18 36 C21 34 27 34 30 36"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/cs/cs_01_teaser_video.jpg',
+            kicker: 'PRE-LAUNCH · CHAPTER 01',
+            fa: 'چیزی در سکوتِ صبح شکل می‌گیرد...',
+            en: 'Something quiet is taking shape at dawn.',
+            sticker: '🔔 یادآوری لانچ · Notify Me',
+            captionFa: 'پیش از آن‌که ببینیدش، حسش خواهید کرد.\nسائورا به‌زودی در تهران رونمایی می‌شود — نقرهٔ ۹۲۵ مجسمه‌وار، زادهٔ لمس و اعتمادِ نادیده.',
+            captionEn: 'Before you see it, you will feel it. SAORA SILVER unveils Collection 01 in Tehran soon.',
+            hashtags: '#SAORASilver #سائورا #به‌زودی #نقره_۹۲۵ #زیورآلات_نقره #ComingSoonIran #SculpturalSilver #TehranJewelry'
+          },
+          {
+            img: 'assets/campaigns/cs/cs_02_molten_silver.jpg',
+            kicker: 'RAW MATERIAL · متریال خام',
+            fa: 'از مومِ تراش‌خورده و یک تارِ یال تا نقرهٔ توپر ۹۲۵',
+            en: 'From raw wax & a single horsehair to solid 925 silver.',
+            sticker: '✨ ۹ قطعهٔ محدود در فصل اول',
+            captionFa: 'هر قطعه در کالکشن اول ابتدا با دست در موم تراشیده شده و سپس در نقرهٔ خالص ۹۲۵ ریخته‌گری می‌شود. تولید محدود و شماره‌دار.',
+            captionEn: 'Every Collection 01 piece begins as hand-carved wax and is cast in solid 925 sterling silver in small numbered runs.',
+            hashtags: '#HandCarvedWax #925SterlingSilver #سائورا #نقره_دستساز #زیورآلات_هنری #ArtfulSilver #IranDesign'
+          },
+          {
+            img: 'assets/campaigns/cs/cs_03_hands_blind_video.jpg',
+            kicker: 'SENSORY INVITATION · دعوت حسی',
+            fa: 'چشم‌ها را ببندید؛ دست‌ها مسیر را می‌شناسند.',
+            en: 'Close your eyes. Your hands already know.',
+            sticker: '📩 عضویت در لیست پیش‌نمایش (دایرکت)',
+            captionFa: 'دسترسی ۴۸ ساعت زودتر برای اعضای لیست انتظار و دوستان جامعهٔ سوارکاری. برای ثبت نام، واژهٔ «لمس» را در دایرکت ارسال کنید.',
+            captionEn: '48-hour early private access for waitlist members and equestrian friends. DM "TOUCH" to reserve your spot.',
+            hashtags: '#TheUnseenTouch #لمس_نادیده #سائورا #پیش‌نمایش_خصوصی #QuietLuxuryIran #EquestrianStyle'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_poster_launch.jpg',
+            kicker: 'COLLECTION 01 · TEHRAN',
+            fa: 'کالکشن اول سائورا — ۹ قطعه، ۳ فصلِ روایی',
+            en: 'Collection 01 — Nine Pieces, Three Chapters.',
+            sticker: '🗳️ کدام قطعه؟ انگشتر یا کاف؟',
+            captionFa: 'فصل اول: لمس نادیده · فصل دوم: به روایت دست‌ها · فصل سوم: از اصطبل تا شب. کدام دسته از قطعات برای شما جذاب‌تر است؟',
+            captionEn: 'Chapter 01: The Unseen Touch · Chapter 02: Narrated by Hands · Chapter 03: From Stable to Evening.',
+            hashtags: '#SAORACollection01 #سائورا #کالکشن_اول #نقره_تهران #SterlingSilverIran #LuxurySilver'
+          }
+        ]
+      },
+      {
+        id: 'h_story',
+        label: 'STORY',
+        labelFa: 'روایت ما',
+        tone: 'ivory',
+        logic: 'روایت اصیل «اسب نابینا» و فلسفهٔ برند؛ ایجاد پیوند عاطفی عمیق و تمایز کامل سائورا از برندهای عادی نقره.',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 23 C14 31 34 31 39 23"/><line x1="15" y1="28.5" x2="13.5" y2="33"/><line x1="24" y1="30.5" x2="24" y2="35.5"/><line x1="33" y1="28.5" x2="34.5" y2="33"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/c1/c1_equestrian_touch.jpg',
+            kicker: 'OUR ORIGIN · نقطهٔ آغاز',
+            fa: 'همه‌چیز از یک اسبِ نابینا آغاز شد...',
+            en: 'It all began with a blind horse.',
+            sticker: '🤍 داستان واقعی سائورا',
+            captionFa: 'اسبِ نابینا برای شناختن جهان نیازی به دیدن ندارد؛ او از طریق گرمای دستِ سوارکار، فشارِ نرمِ انگشتان، نفس و سکوت، اعتماد می‌سازد.',
+            captionEn: 'A blind horse does not need sight to know the world—it builds complete trust through the warmth of a rider’s palm, breath, and calm presence.',
+            hashtags: '#BlindTrust #اعتماد_نادیده #سائورا #داستان_برند #اسب_و_سوارکاری #EquestrianBond #SAORASilver'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_editorial_eyes.jpg',
+            kicker: 'PHILOSOPHY · فلسفه',
+            fa: 'نقره، به روایتِ دست‌ها — نه به روایتِ چشم‌ها',
+            en: 'Silver narrated by hands, not eyes.',
+            sticker: '✨ Objects known by touch',
+            captionFa: 'در دنیایی که زیورآلات فقط برای درخشیدن در قاب دوربین ساخته می‌شوند، سائورا قطعاتی می‌سازد که سنگینی، انحنا و نرمی‌شان زیر انگشت حس شود.',
+            captionEn: 'In a world obsessed with surface flash, SAORA sculpts solid silver made for weight, contour, and quiet tactile comfort.',
+            hashtags: '#نقره_به_روایت_دستها #سائورا #زیورآلات_مفهومی #TactileLuxury #SculpturalJewelry #MinimalIran'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_poster_manifesto.jpg',
+            kicker: 'MANIFESTO · مانیفست',
+            fa: 'چشم‌ها می‌بندند. دست‌ها به یاد می‌آورند.',
+            en: 'Eyes close. Hands remember.',
+            sticker: '📌 مانیفست فصل اول',
+            captionFa: 'هر قطعهٔ سائورا ادای احترامی است به اعتماد بی‌قیدوشرط؛ نه با کلیشه‌های تکراری، بلکه با انحناهای انتزاعی و خالص در نقرهٔ ۹۲۵.',
+            captionEn: 'Every SAORA sculpture honors unconditional trust—never through literal clichés, always through pure abstract curves in 925 silver.',
+            hashtags: '#EyesCloseHandsRemember #سائورا #مانیفست_برند #FineSilver #ContemporaryJewelry #TehranArt'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_story_visual.jpg',
+            kicker: 'DESIGN SIGNATURE · امضای طراحی',
+            fa: 'فرورفتگیِ آرامِ شست در انگشتر اعتماد',
+            en: 'The concave thumb-hollow in the Etemad Signet.',
+            sticker: '👆 طراحی‌شده برای لمسِ روزمره',
+            captionFa: 'انگشتر مهرِ «اعتماد» به‌گونه‌ای تراشیده شده که انگشت شست شما ناخودآگاه در فرورفتگیِ نرم آن آرام بگیرد؛ یادآور لحظهٔ سکون پیش از سواری.',
+            captionEn: 'The ETEMAD signet features a gentle concave oval hollow made to rest calmly under your thumb throughout the day.',
+            hashtags: '#EtemadSignet #انگشتر_اعتماد #سائورا #انگشتر_نقره #SignetRing #TactileDesign'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_reel_keyframe.jpg',
+            kicker: 'LIVING SILVER · نقرهٔ زنده',
+            fa: 'نقره‌ای که با گذشتِ زمان، شبیهِ دستِ شما می‌شود',
+            en: 'Solid 925 silver that ages with your hands.',
+            sticker: '🌿 نقرهٔ خالص ۹۲۵',
+            captionFa: 'نقرهٔ توپر ۹۲۵ مثل چرمِ اصیلِ زین، با گذشت سال‌ها پاتین و شخصیتِ صاحبش را می‌گیرد و بخشی از خاطرهٔ دست شما می‌شود.',
+            captionEn: 'Like fine saddle leather, solid 925 silver softens and takes on the intimate patina of the hand that wears it.',
+            hashtags: '#Solid925 #نقره_توپر #سائورا #زیورآلات_ماندگار #HeirloomSilver #SlowCraft'
+          }
+        ]
+      },
+      {
+        id: 'h_coll01',
+        label: 'COLL. 01',
+        labelFa: 'کالکشن اول',
+        tone: 'olive',
+        logic: 'کاتالوگ سریع و شفاف هر ۹ قطعهٔ نقرهٔ ۹۲۵ با نام فارسی و لاتین برای مرور راحت خریداران و ذخیره در اینستاگرام.',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="24" r="9.5"/><circle cx="29" cy="24" r="9.5"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/c1/c1_prod_1_ring.jpg',
+            kicker: 'CHAPTER 01 · SKU 01–03',
+            fa: 'انگشتر نظاری (NAZARI) · انحنای بازِ دهنه',
+            en: 'NAZARI Bridle Void Ring — Solid 925 Silver.',
+            sticker: '💍 سایزبندی ۵۰ تا ۶۲',
+            captionFa: 'انگشتر نظاری با فرم بازِ ارگانیک و بافت ساتنِ مات روی سطح بیرونی و جلای آینه‌ای در لبهٔ داخلی.',
+            captionEn: 'NAZARI Ring — sculpted open bridle curve with brushed satin exterior and mirror-polished inner rim.',
+            hashtags: '#NazariRing #انگشتر_نظاری #سائورا #انگشتر_نقره_دستساز #925SilverRing #SAORACollection01'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_prod_2_cuff.jpg',
+            kicker: 'CHAPTER 01 · HERO PIECE',
+            fa: 'کاف دست لمسه (LAMSEH) · دو نوارِ درهم‌تنیده',
+            en: 'LAMSEH Whisper Cuff — Signature S-Curve Silver.',
+            sticker: '✨ قطعهٔ شاخص فصل اول',
+            captionFa: 'دستبند کاف لمسه؛ الهام‌گرفته از موجِ آرامِ یال اسب و حرکتِ پیوستهٔ مونوگرام سائورا. قابل تنظیم روی مچ.',
+            captionEn: 'LAMSEH Cuff — twin solid-silver ribbons inspired by wind-swept mane flow and SAORA’s signature S-stroke.',
+            hashtags: '#LamsehCuff #دستبند_لمسه #کاف_نقره #سائورا #SilverCuff #SculpturalCuff'
+          },
+          {
+            img: 'assets/campaigns/c2/c2_prod_2_pendant.jpg',
+            kicker: 'CHAPTER 02 · SKU 04–06',
+            fa: 'آویز کمان (KAMAN) · هلالِ زین بر بند ابریشمِ قهوه‌ای',
+            en: 'KAMAN Saddle Arch Pendant on espresso cord.',
+            sticker: '🤎 ترکیب نقره و بند قهوه‌ای زین',
+            captionFa: 'آویز کمان با فرم هلالی نامتقارن در نقرهٔ توپر ۹۲۵ همراه با بند بافته‌شدهٔ قهوه‌ای تیره و قفل نقره.',
+            captionEn: 'KAMAN Pendant — asymmetrical sculpted silver arch suspended on a minimalist dark espresso braided cord.',
+            hashtags: '#KamanPendant #آویز_کمان #گردنبند_نقره #سائورا #SilverPendant #MinimalJewelry'
+          },
+          {
+            img: 'assets/campaigns/c2/c2_prod_3_stack.jpg',
+            kicker: 'CHAPTER 02 · STACKING SET',
+            fa: 'ست سه‌تایی اثر (ASAR) · ردِ انگشت در مومِ خام',
+            en: 'ASAR Imprint Ring Trio — Wearable individually or stacked.',
+            sticker: '✨ قابل استفاده تکی یا سه‌تایی',
+            captionFa: 'سه حلقهٔ موج‌دارِ هم‌نشین که هم کنار هم روی یک انگشت و هم جداگانه روی دست می‌نشینند.',
+            captionEn: 'Three interlocking undulating 925 silver bands sculpted to nest together or spread across fingers.',
+            hashtags: '#AsarRings #ست_انگشتر_اثر #سائورا #StackingRings #925Silver #HandmadeIran'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_prod_1_bracelet.jpg',
+            kicker: 'CHAPTER 03 · SKU 07–09',
+            fa: 'دستبند رکاب (REKAB) و گوشواره یال (YAL)',
+            en: 'REKAB Stirrup Link Bracelet & YAL Crest Drops.',
+            sticker: '🐎 از اصطبل تا مهمانی شب',
+            captionFa: 'دستبند زنجیری رکاب با حلقه‌های بیضی دست‌ساز و قفل میله‌ای مجسمه‌وار؛ همراه با انگشتر دوخطی افق و گوشوارهٔ کشیدهٔ یال.',
+            captionEn: 'REKAB architectural stirrup-link chain bracelet paired with the OFOGH double ring and YAL S-curve drops.',
+            hashtags: '#RekabBracelet #دستبند_رکاب #گوشواره_یال #سائورا #EquestrianJewelry #QuietLuxury'
+          }
+        ]
+      },
+      {
+        id: 'h_craft',
+        label: 'CRAFT',
+        labelFa: 'ساخت و بسته‌بندی',
+        tone: 'ivory',
+        logic: 'اثبات کیفیت کارگاهی، توجیه ارزش نقرهٔ دیزاینر و ایجاد اشتیاق برای هدیه‌دادن از طریق نمایش بسته‌بندی زیتونی.',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 33 L32 13"/><path d="M13 36 L18 35 L15 31 Z"/><path d="M22 36 C26 32 31 35 36 31"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/c2/c2_still_ceramics.jpg',
+            kicker: 'SCULPTURAL OBJECTS · اشیای مجسمه‌وار',
+            fa: 'وقتی زیورآلات شبیه یک اثرِ کوچکِ گالری است',
+            en: 'Small-scale sculpture made to live on the body.',
+            sticker: '🏛️ طراحی آتلیه‌ای',
+            captionFa: 'هر فرمِ سائورا پیش از آن‌که زیور باشد، یک مطالعهٔ حجمی در تعادلِ میان «بودن» و «فضای خالی» است.',
+            captionEn: 'Before becoming jewelry, each SAORA silhouette is studied as a balance between solid volume and negative space.',
+            hashtags: '#WearableSculpture #نقره_گالری #سائورا #DesignObjects #Craftsmanship #IranianDesigners'
+          },
+          {
+            img: 'assets/campaigns/c2/c2_mono_hands.jpg',
+            kicker: 'HAND-FINISHED · پرداختِ دست',
+            fa: 'بافتِ ساتنِ مات؛ بدون برقِ مصنوعی و تند',
+            en: 'Hand-brushed satin sheen — never harsh chrome glare.',
+            sticker: '✋ پرداخت کاملاً دستی',
+            captionFa: 'سطح قطعات با برسِ دستی پرداخت می‌شود تا نور را نرم و مخملی بازتاب دهد و لمس آن گرم و آرام باشد.',
+            captionEn: 'Hand-brushed satin finishing softens reflections so the silver catches light quietly rather than shouting.',
+            hashtags: '#BrushedSilver #نقره_مات #دست_ساز #سائورا #Silversmithing #SlowJewelry'
+          },
+          {
+            img: 'assets/campaigns/c2/c2_craft_packaging.jpg',
+            kicker: 'UNBOXING · بسته‌بندی زیتونی',
+            fa: 'جعبهٔ زیتونی مات + پاکتِ کتانِ خام + کارت اصالت ۹۲۵',
+            en: 'Matte Heritage Olive box, raw cotton envelope & 925 card.',
+            sticker: '🎁 آماده برای هدیهٔ خاص',
+            captionFa: 'تجربهٔ لمسِ سائورا از لحظهٔ بازکردنِ جعبهٔ زیتونی آغاز می‌شود؛ کاغذ کتان خام، کیسهٔ نگهداری ضدتیرگی و کارت ضمانت عیار.',
+            captionEn: 'Every order arrives in our matte Heritage Olive box with an unbleached cotton envelope, anti-tarnish pouch, and 925 certificate.',
+            hashtags: '#LuxuryUnboxing #بسته‌بندی_لوکس #هدیه_خاص #سائورا #SAORASilver #TehranGifts'
+          },
+          {
+            img: 'assets/campaigns/c2/c2_story_visual.jpg',
+            kicker: 'LIGHTWEIGHT BALANCE · ارگونومی',
+            fa: 'وزنِ محسوس، راحتیِ تمام‌روز',
+            en: 'Substantial tactile weight, effortless all-day wear.',
+            sticker: '🤍 تست‌شده روی دست و گوش',
+            captionFa: 'اییرکاف صدا بدون نیاز به سوراخ اضافه، به‌آرامی روی لالهٔ گوش قفل می‌شود و در طول روز هیچ فشاری ایجاد نمی‌کند.',
+            captionEn: 'The SADA Ear Cuff hugs the ear effortlessly with zero piercing required and balanced all-day comfort.',
+            hashtags: '#SadaEarCuff #اییرکاف_نقره #سائورا #EarCuff #ErgonomicJewelry #SilverDesign'
+          }
+        ]
+      },
+      {
+        id: 'h_stable',
+        label: 'STABLE',
+        labelFa: 'باشگاه و جامعه',
+        tone: 'olive',
+        logic: 'پیوند واقعی با جامعهٔ سوارکاران ایران (تهران، لواسان، فشم، کرج) و نمایش استایل از اصطبل تا مهمانی شب.',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 33 V22 A8 8 0 0 1 32 22 V33"/><line x1="13" y1="33" x2="35" y2="33"/><rect x="21" y="10" width="6" height="4" rx="1"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/c3/c3_editorial_camp.jpg',
+            kicker: 'RIDING COMMUNITY · جامعهٔ سوارکاری',
+            fa: 'متولدشده در دلِ باشگاه‌های سوارکاری ایران',
+            en: 'Born inside Iran’s equestrian community.',
+            sticker: '🐎 @saorastudiojew',
+            captionFa: 'سائورا توسط یک سوارکار برای کسانی ساخته شده که آرامشِ کنارِ اسب را عمیقاً می‌شناسند — چه در مانژ صبحگاهی و چه در قلب شهر.',
+            captionEn: 'Founded by a rider for those who know the quiet calm of standing beside a horse—in the paddock or in the city.',
+            hashtags: '#سوارکاری_ایران #باشگاه_سوارکاری #لواسان #سائورا #EquestrianIran #HorseRiderLife #SAORA'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_still_tack.jpg',
+            kicker: 'HERITAGE MATERIALS · متریال‌های اصیل',
+            fa: 'چرمِ زین، بوتِ سوارکاری، ابریشم و نقرهٔ سرد',
+            en: 'Saddle leather, riding boots, raw silk & cool 925 silver.',
+            sticker: '🤎 زیبایی‌شناسی Quiet Luxury',
+            captionFa: 'ترکیب نقرهٔ ۹۲۵ با چرم قهوه‌ای زین و ابریشمِ کرم؛ استایلی بی‌زمان که هرگز از مد نمی‌افتد.',
+            captionEn: 'Pairing cool brushed sterling silver with dark espresso saddle leather and cream silk—timeless equestrian ease.',
+            hashtags: '#QuietLuxury #استایل_سوارکاری #چرم_و_نقره #سائورا #EquestrianAesthetic #ClassicStyle'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_evening_table.jpg',
+            kicker: 'STABLE TO EVENING · از اصطبل تا شب',
+            fa: 'همان دستبندِ صبحِ باشگاه، در نورِ شمعِ شب',
+            en: 'The same bracelet from morning rides to candlelit dinner.',
+            sticker: '🕯️ تطبیق‌پذیری کامل',
+            captionFa: 'زیورآلاتی که لازم نیست شب عوض کنید؛ دستبند رکاب و انگشتر افق در نور شمع جلوه‌ای آرام و بی‌رقیب دارند.',
+            captionEn: 'Designed to stay on from paddock sunlight to late dinners—REKAB & OFOGH glowing softly in candlelight.',
+            hashtags: '#FromStableToEvening #از_اصطبل_تا_شب #سائورا #EveningJewelry #TehranStyle #MinimalSilver'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_reel_keyframe.jpg',
+            kicker: 'PRIVATE TRUNK SHOW · ایونت حضوری',
+            fa: 'پیش‌نمایش حضوری و لمسِ نزدیک قطعات در تهران',
+            en: 'Private tactile preview in Tehran — Coming Soon.',
+            sticker: '📍 تهران · دعوت‌نامه اختصاصی',
+            captionFa: 'چون سائورا برای لمس‌شدن ساخته شده، به‌زودی یک پیش‌نمایش صمیمی برای لمسِ نزدیک و پرو قطعات برگزار خواهیم کرد.',
+            captionEn: 'Because SAORA is meant to be felt in person, an intimate Tehran private preview will open soon for waitlist guests.',
+            hashtags: '#TehranPopup #ایونت_تهران #پیش‌نمایش_سائورا #سائورا #PrivatePreview #IranJewelry'
+          }
+        ]
+      },
+      {
+        id: 'h_order',
+        label: 'CARE & ORDER',
+        labelFa: 'راهنما و سفارش',
+        tone: 'ivory',
+        logic: 'پاسخ شفاف به دغدغه‌های خرید آنلاین نقره در ایران (سیاه‌نشدن، تعیین سایز، اصالت ۹۲۵ و نحوهٔ ارسال).',
+        svg: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="15" width="26" height="18" rx="2"/><path d="M12 16 L24 25 L36 16"/><circle cx="24" cy="25" r="2.2"/></svg>`,
+        slides: [
+          {
+            img: 'assets/campaigns/c1/c1_still_basalt.jpg',
+            kicker: '925 AUTHENTICITY · اصالت نقره',
+            fa: 'عیار خالص ۹۲۵ استرلینگ · ضدحساسیت و بدون نیکل',
+            en: 'Genuine Solid 925 Sterling Silver — Nickel-Free.',
+            sticker: '✓ مهر ۹۲۵ + کارت ضمانت',
+            captionFa: 'تمامی قطعات از نقرهٔ توپر ۹۲۵ (بدون روکش ارزان و بدون نیکل) ساخته شده و همراه با مهر عیار و کارت اصالت ارسال می‌شوند.',
+            captionEn: 'Every piece is solid nickel-free 925 sterling silver, hallmarked and delivered with a SAORA authenticity card.',
+            hashtags: '#نقره_۹۲۵_اصل #ضمانت_عیار #سائورا #SterlingSilver925 #FineCraft #SAORASilver'
+          },
+          {
+            img: 'assets/campaigns/c1/c1_still_paper.jpg',
+            kicker: 'SIZING GUIDE · راهنمای سایز',
+            fa: 'تعیین سایز آسان در خانه + ۱ بار تعویض سایز رایگان',
+            en: 'Simple at-home sizing + complimentary size exchange.',
+            sticker: '📏 راهنمای دقیق در دایرکت',
+            captionFa: 'نگران سایز نباشید: کاف‌ها و انگشتر نظاری قابل تنظیم هستند و برای انگشترهای بسته، راهنمای میلی‌متری و امکان تعویض سایز داریم.',
+            captionEn: 'Cuffs and open rings offer subtle fit flexibility, and closed rings include our precision guide plus complimentary size exchange.',
+            hashtags: '#راهنمای_سایز_انگشتر #خرید_آنلاین_نقره #سائورا #RingSizing #CustomerCare'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_story_visual.jpg',
+            kicker: 'SILVER CARE · نگهداری نقره',
+            fa: 'چطور نقرهٔ ۹۲۵ را همیشه درخشان نگه داریم؟',
+            en: 'Keeping your 925 silver luminous for years.',
+            sticker: '✨ سرویس جلای رایگان سائورا',
+            captionFa: 'در کیسهٔ پارچه‌ای مخصوص نگهداری کنید، از تماس مستقیم با عطر و شوینده بپرهیزید و هر زمان خواستید برای پولیش رایگان به استودیو بسپارید.',
+            captionEn: 'Store in your cotton pouch away from perfume/chemicals, and enjoy complimentary studio re-polishing anytime.',
+            hashtags: '#نگهداری_نقره #نقره_۹۲۵ #سائورا #SilverCare #JewelryCare #HeirloomQuality'
+          },
+          {
+            img: 'assets/campaigns/c3/c3_evening_earrings.jpg',
+            kicker: 'HOW TO ORDER · نحوهٔ ثبت سفارش',
+            fa: 'ثبت سفارش از طریق دایرکت و واتساپ · ارسال به سراسر ایران',
+            en: 'Order via Instagram DM or WhatsApp · Nationwide Iran Delivery.',
+            sticker: '📩 پیام به دایرکت برای رزرو',
+            captionFa: 'ارسال با پیک اختصاصی در تهران (تحویل ۱ تا ۲ روزه) و پست پیشتاز بیمه‌شده به سراسر ایران. برای رزرو پیش‌نمایش پیام دهید.',
+            captionEn: 'Same/next-day private courier in Tehran and insured express delivery nationwide across Iran.',
+            hashtags: '#سفارش_سائورا #ارسال_سراسر_ایران #سائورا #TehranDelivery #SAORASilver #PrivateOrder'
+          }
+        ]
+      }
+    ];
+
+    // ================= 18 FEED POSTS (STARTING WITH 3 COMING SOON TEASERS AT TOP!) =================
+    const POSTS = [
+      // ================= ROW 1 (TOP / OPENING — COMING SOON PRE-LAUNCH TRIPTYCH) =================
+      {
+        id: 'p18',
+        campaign: 'cs',
+        campaignLabel: '00 · Coming Soon — Opening Teaser Video',
+        type: 'reel',
+        pinned: true,
+        isPackshot: false,
+        title: 'Coming Soon · Dawn Silhouette',
+        titleFa: 'تیزر ۰۱ · سکوتِ پیش از طلوع',
+        cover: 'assets/campaigns/cs/cs_01_teaser_video.jpg',
+        video: 'assets/videos/cs_01_teaser_video.mp4',
+        views: '31.2K',
+        subtitleFa: 'به‌زودی · چشم‌ها می‌بندند.',
+        subtitleEn: 'Coming Soon · Something to feel, before it is seen.',
+        audioCue: '1080p Film · Native Audio',
+        slides: [{ src: 'assets/campaigns/cs/cs_01_teaser_video.jpg', alt: 'Pre-dawn dark bay horse profile emerging gently from warm olive morning mist' }],
+        skus: ['Pre-Launch Teaser 01', 'Collection 01 Soon'],
+        likes: 940,
+        captionFa: 'پیش از آن‌که ببینیدش، حسش خواهید کرد.\nدر سکوتِ صبحِ اصطبل، چیزی در حالِ شکل‌گرفتن است...\n\nسائورا — به‌زودی.',
+        captionEn: 'Before you see it, you will feel it.\nIn the quiet of the morning stable, something new is taking shape.\n\nSAORA SILVER — Coming Soon.',
+        hashtags: '#SAORASilver #سائورا #به‌زودی #نقره_۹۲۵ #اسب_و_سوارکاری #زیورآلات_نقره #ComingSoon #QuietLuxuryIran #TehranJewelry',
+        notes: 'Opening Row · Left (Pinned Teaser Reel 01 · 1080p HD Video). Launches the page from 0 posts with pure mystery and emotional horse-bond intimacy before revealing a single piece.'
+      },
+      {
+        id: 'p17',
+        campaign: 'cs',
+        campaignLabel: '00 · Coming Soon — Official Reveal Card',
+        type: 'carousel',
+        pinned: true,
+        isPackshot: false,
+        title: 'SAORA SILVER · Coming Soon',
+        titleFa: 'سائورا · نقره به روایتِ دست‌ها',
+        cover: 'assets/campaigns/cs/cs_02_coming_soon_card.jpg',
+        slides: [
+          { src: 'assets/campaigns/cs/cs_02_coming_soon_card.jpg', alt: 'SAORA SILVER Coming Soon Heritage Olive monogram card' },
+          { src: 'assets/campaigns/cs/cs_02_molten_silver.jpg', alt: 'Raw sculpted 925 silver nugget with jeweler wax shavings and a single dark horsehair on cotton paper' }
+        ],
+        skus: ['Brand Reveal', 'Waitlist Open'],
+        likes: 812,
+        captionFa: 'سائورا — نقره، به روایتِ دست‌ها.\n۹ قطعهٔ نقرهٔ ۹۲۵ دست‌تراش؛ زادهٔ لمس، وزن و اعتمادِ نادیده.\n\nکالکشن اول به‌زودی. برای عضویت در لیست پیش‌نمایش خصوصی، در دایرکت پیام دهید.',
+        captionEn: 'SAORA SILVER — Sculpted 925 Silver, Known by Touch.\nNine hand-carved sterling silver pieces born of blind trust.\n\nSwipe for the raw material study. DM to join our Private Preview waitlist.',
+        hashtags: '#SAORASilver #سائورا #نقره_به_روایت_دستها #نقره_دستساز #زیورآلات_مینیمال #SculpturalSilver #925Silver #IranDesign',
+        notes: 'Opening Row · Center (Pinned Brand Anchor). Locks the Heritage Olive (#4A5141) monogram center-frame while Slide 2 teases raw molten silver, wax shavings, and a single horsehair.'
+      },
+      {
+        id: 'p16',
+        campaign: 'cs',
+        campaignLabel: '00 · Coming Soon — Sensory Hands Teaser',
+        type: 'reel',
+        pinned: true,
+        isPackshot: false,
+        title: 'Coming Soon · Hands Remember',
+        titleFa: 'تیزر ۰۲ · دست‌ها به یاد می‌آورند',
+        cover: 'assets/campaigns/cs/cs_03_hands_blind_video.jpg',
+        video: 'assets/videos/cs_03_hands_blind_video.mp4',
+        views: '27.8K',
+        subtitleFa: 'چشم‌ها می‌بندند؛ دست‌ها آماده می‌شوند.',
+        subtitleEn: 'Eyes close. Hands prepare to remember.',
+        audioCue: '1080p Film · Native Audio',
+        slides: [{ src: 'assets/campaigns/cs/cs_03_hands_blind_video.jpg', alt: 'Slender bare hands emerging from ivory linen cuffs into a warm diagonal shaft of morning light' }],
+        skus: ['Pre-Launch Teaser 02', 'Sensory Prelude'],
+        likes: 865,
+        captionFa: 'وقتی چشم‌ها بسته می‌شوند، دست‌ها تمامِ داستان را می‌خوانند.\nشمارش معکوس برای رونمایی از کالکشن اول سائورا آغاز شد.',
+        captionEn: 'When eyes close, hands read the entire story.\nThe countdown to SAORA Collection 01 begins.',
+        hashtags: '#TheUnseenTouch #لمس_نادیده #سائورا #به‌زودی #زیورآلات_خاص #TactileLuxury #ArtfulSilver #TehranStyle',
+        notes: 'Opening Row · Right (Pinned Teaser Reel 02 · 1080p HD Video). Completes the 3-post Coming Soon triptych—pure hands, morning light, and anticipation.'
+      },
+
+      // ================= ROW 2 (CAMPAIGN 03 LAUNCH PEAK) =================
+      {
+        id: 'p15',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'single',
+        pinned: false,
+        isPackshot: false,
+        title: 'Golden-Hour Riding Camp',
+        titleFa: 'ساعتِ طلاییِ باشگاه',
+        cover: 'assets/campaigns/c3/c3_editorial_camp.jpg',
+        slides: [{ src: 'assets/campaigns/c3/c3_editorial_camp.jpg', alt: 'Rider beside chestnut horse at golden hour wearing Rekab bracelet and Ofogh ring' }],
+        skus: ['REKAB Stirrup Bracelet', 'OFOGH Double Ring'],
+        likes: 618,
+        captionFa: 'جایی میانِ خاکِ گرمِ مانژ و سکوتِ کوهستان؛\nنقره‌ای که به همان اندازه که در اصطبل زنده است، در شب‌های شهر می‌درخشد.\n\nدستبند رکاب و انگشتر افق — نقرهٔ ۹۲۵ دست‌تراش.',
+        captionEn: 'Between warm paddock earth and quiet foothills — sculptural 925 sterling silver lived in from morning rides to twilight.\n\nREKAB Stirrup Link Bracelet · OFOGH Horizon Double Ring.',
+        hashtags: '#FromStableToEvening #از_اصطبل_تا_شب #سائورا #سوارکاری_ایران #دستبند_نقره #انگشتر_نقره #EquestrianLuxury #SAORASilver',
+        notes: 'Column 1 (Warm Living Anchor). Bridges real equestrian lifestyle in Iran mountain-edge riding camps with modern quiet-luxury silver styling.'
+      },
+      {
+        id: 'p14',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'single',
+        pinned: false,
+        isPackshot: false,
+        title: 'Collection 01 · Private Preview',
+        titleFa: 'کالکشن اول · پیش‌نمایش خصوصی',
+        cover: 'assets/campaigns/c3/c3_poster_launch.jpg',
+        slides: [{ src: 'assets/campaigns/c3/c3_poster_launch.jpg', alt: 'SAORA SILVER Collection 01 Olive and Ivory Private Preview invitation card' }],
+        skus: ['Collection 01 Waitlist'],
+        likes: 502,
+        captionFa: 'کالکشن اول سائورا به‌زودی.\n۹ قطعهٔ نقرهٔ ۹۲۵، شکل‌گرفته از لمس، وزن و اعتمادِ نادیده.\nبرای دریافت دعوت‌نامهٔ پیش‌نمایش خصوصی، در دایرکت با ما در تماس باشید.',
+        captionEn: 'Collection 01 — Private Preview & Waitlist.\nNine sculptural pieces in solid 925 sterling silver, shaped by touch and blind trust. DM to reserve early access.',
+        hashtags: '#SAORACollection01 #کالکشن_اول #پیش‌نمایش_خصوصی #سائورا #نقره_۹۲۵ #TehranPopup #LuxurySilverIran',
+        notes: 'Column 2 (Brand Anchor). Anchors the grid center in official Heritage Olive (#4A5141) with the SAORA monogram—like a contemporary exhibition invitation.'
+      },
+      {
+        id: 'p13',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Candlelit Evening Transition',
+        titleFa: 'از اصطبل تا شب',
+        cover: 'assets/campaigns/c3/c3_evening_table.jpg',
+        slides: [
+          { src: 'assets/campaigns/c3/c3_evening_table.jpg', alt: 'Hands at candlelit linen dinner table wearing Rekab bracelet and Ofogh ring' },
+          { src: 'assets/campaigns/c3/c3_evening_earrings.jpg', alt: 'Low-key candlelight portrait featuring Yal Crest Drop Earrings' }
+        ],
+        skus: ['REKAB Stirrup Bracelet', 'OFOGH Double Ring', 'YAL Crest Drop Earrings'],
+        likes: 549,
+        captionFa: 'وقتی نورِ شمع روی انحنای نقره می‌نشیند،\nردِ سوارکاری هنوز در وقارِ دست‌ها باقی است.\n\nانگشتر افق، دستبند رکاب و گوشوارهٔ یال.',
+        captionEn: 'When candlelight catches sculpted silver, the quiet poise of the stable lingers effortlessly into evening.\n\nSwipe for the YAL Crest Drop Earrings in evening light.',
+        hashtags: '#از_اصطبل_تا_شب #سائورا #گوشواره_یال #دستبند_رکاب #استایل_شب #EveningSilver #QuietLuxury #SAORASilver',
+        notes: 'Column 3 (Tactile Evening Study). Proves styling versatility from morning stables to candlelit Tehran dinners.'
+      },
+
+      // ================= ROW 3 (CAMPAIGN 03 REEL + WHITE-BG PACKSHOTS + STILL LIFE) =================
+      {
+        id: 'p12',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'reel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Reel 03 · Reins at Dusk',
+        titleFa: 'ریلز · دست و عنان در غروب',
+        cover: 'assets/campaigns/c3/c3_reel_keyframe.jpg',
+        video: 'assets/videos/c3_reel_stable_to_evening.mp4',
+        views: '18.4K',
+        subtitleFa: 'از اصطبل تا شب',
+        subtitleEn: 'SAORA · Private Preview',
+        audioCue: '1080p Film · Native Audio',
+        slides: [{ src: 'assets/campaigns/c3/c3_reel_keyframe.jpg', alt: 'Cinematic 9:16 golden-hour Reel frame of rider hand lifting leather reins wearing Rekab bracelet' }],
+        skus: ['REKAB Stirrup Bracelet', 'OFOGH Double Ring'],
+        likes: 740,
+        captionFa: 'صدای آرامِ چرم و سنگینیِ نقره روی مچ.\nپیش از آن‌که شب برسد.\n\nدستبند رکاب — نقرهٔ ۹۲۵.',
+        captionEn: 'The quiet creak of warm leather and the solid weight of 925 silver before dusk settles.\n\nREKAB Stirrup Link Bracelet.',
+        hashtags: '#RekabBracelet #دستبند_رکاب #سائورا #ریلز_زیورآلات #سوارکاری #EquestrianReel #925Silver #SAORASilver',
+        notes: '9:16 Campaign 03 Reel (1080p HD Video). Sensory leather-and-silver atmosphere transitioning from paddock twilight to evening.'
+      },
+      {
+        id: 'p11',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: true,
+        title: 'Campaign 03 · White-BG Catalog',
+        titleFa: 'کاتالوگ سفید · فصل سوم',
+        cover: 'assets/campaigns/c3/c3_prod_1_bracelet.jpg',
+        slides: [
+          { src: 'assets/campaigns/c3/c3_prod_1_bracelet.jpg', alt: 'REKAB Stirrup Link Bracelet pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c3/c3_prod_2_doublering.jpg', alt: 'OFOGH Horizon Double Ring pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c3/c3_prod_3_drops.jpg', alt: 'YAL Crest Drop Earrings pure white studio packshot', whiteBg: true }
+        ],
+        skus: ['REKAB Bracelet', 'OFOGH Ring', 'YAL Earrings'],
+        likes: 412,
+        captionFa: 'فصل سوم — قطعات شاخصِ نقرهٔ ۹۲۵:\n۱. دستبند رکاب (REKAB)\n۲. انگشتر دوخطی افق (OFOGH)\n۳. گوشوارهٔ آویز یال (YAL)',
+        captionEn: 'Chapter 03 — Pure studio study in solid 925 sterling silver:\n01. REKAB Stirrup Link Bracelet\n02. OFOGH Horizon Double Ring\n03. YAL Crest Drop Earrings',
+        hashtags: '#SAORACatalog #دستبند_رکاب #انگشتر_افق #گوشواره_یال #سائورا #نقره_۹۲۵ #SilverJewelryIran #MinimalSilver',
+        notes: 'Column 2 (Pure White Gallery Pause). Clean white-BG studio product carousel showcasing exact proportions and satin-mirror bevels.'
+      },
+      {
+        id: 'p10',
+        campaign: 'c3',
+        campaignLabel: 'Campaign 03 · From Stable to Evening',
+        type: 'single',
+        pinned: false,
+        isPackshot: false,
+        title: 'Equestrian Heritage Still-Life',
+        titleFa: 'چیدمانِ چرم، ابریشم و نقره',
+        cover: 'assets/campaigns/c3/c3_still_tack.jpg',
+        slides: [{ src: 'assets/campaigns/c3/c3_still_tack.jpg', alt: 'Flat-lay still life of riding boot, coiled leather rein, cream silk scarf, Rekab bracelet and Yal earrings' }],
+        skus: ['REKAB Stirrup Bracelet', 'YAL Crest Drop Earrings'],
+        likes: 389,
+        captionFa: 'چرمِ زین، ابریشمِ خام و نقرهٔ سرد.\nمتریال‌هایی که با گذشتِ زمان، اصیل‌تر می‌شوند.',
+        captionEn: 'Oiled saddle leather, raw cream silk, and solid sterling silver — materials made to age with you.',
+        hashtags: '#EquestrianHeritage #چرم_و_نقره #سائورا #زیورآلات_خاص #StillLifeJewelry #QuietLuxury #SAORASilver',
+        notes: 'Column 3 (Tactile Heritage Study). Bridges aristocratic equestrian tack textures with cool architectural 925 silver.'
+      },
+
+      // ================= ROW 4 (CAMPAIGN 02 — NARRATED BY HANDS) =================
+      {
+        id: 'p9',
+        campaign: 'c2',
+        campaignLabel: 'Campaign 02 · Narrated by Hands',
+        type: 'single',
+        pinned: false,
+        isPackshot: false,
+        title: 'Listening in Stillness · Profile',
+        titleFa: 'گوش‌سپردن در سکوت',
+        cover: 'assets/campaigns/c2/c2_editorial_profile.jpg',
+        slides: [{ src: 'assets/campaigns/c2/c2_editorial_profile.jpg', alt: 'Quiet side-profile editorial wearing Sada Echo Ear Cuff and Kaman Saddle Arch Pendant' }],
+        skus: ['SADA Echo Ear Cuff', 'KAMAN Saddle Arch Pendant'],
+        likes: 478,
+        captionFa: 'وقتی چشم‌ها آرام می‌گیرند، شنیدن دقیق‌تر می‌شود.\nاییرکاف صدا و آویز کمان؛ الهام‌گرفته از انحنای گوشِ اسب در لحظهٔ سکوت.',
+        captionEn: 'When sight rests, listening sharpens. SADA Echo Ear Cuff & KAMAN Saddle Arch Pendant on espresso braided cord.',
+        hashtags: '#SadaEarCuff #KamanPendant #اییرکاف_نقره #آویز_کمان #سائورا #زیورآلات_مینیمال #SculpturalSilver #TehranFashion',
+        notes: 'Column 1 (Intimate Profile Study). Refined modest side-profile framing tailored effortlessly for Iran luxury Instagram.'
+      },
+      {
+        id: 'p8',
+        campaign: 'c2',
+        campaignLabel: 'Campaign 02 · Narrated by Hands',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: true,
+        title: 'Campaign 02 · White-BG Catalog',
+        titleFa: 'کاتالوگ سفید · فصل دوم',
+        cover: 'assets/campaigns/c2/c2_prod_2_pendant.jpg',
+        slides: [
+          { src: 'assets/campaigns/c2/c2_prod_2_pendant.jpg', alt: 'KAMAN Saddle Arch Pendant pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c2/c2_prod_1_earcuff.jpg', alt: 'SADA Echo Ear Cuff and Stud pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c2/c2_prod_3_stack.jpg', alt: 'ASAR Imprint Ring Trio pure white studio packshot', whiteBg: true }
+        ],
+        skus: ['KAMAN Pendant', 'SADA Ear Cuff', 'ASAR Ring Trio'],
+        likes: 365,
+        captionFa: 'فصل دوم — به روایتِ دست‌ها:\n۱. آویز کمان (KAMAN)\n۲. اییرکاف و میخی صدا (SADA)\n۳. ست سه‌تایی انگشتر اثر (ASAR)',
+        captionEn: 'Chapter 02 — Hand-carved wax cast into solid 925 sterling silver:\n01. KAMAN Saddle Arch Pendant\n02. SADA Echo Ear Cuff & Stud\n03. ASAR Imprint Ring Trio',
+        hashtags: '#NarratedByHands #به_روایت_دستها #سائورا #آویز_کمان #اییرکاف_صدا #ست_اثر #925Silver #SAORASilver',
+        notes: 'Column 2 (Pure White Gallery Pause). Clean studio catalog of Campaign 02 sculptural silhouettes.'
+      },
+      {
+        id: 'p7',
+        campaign: 'c2',
+        campaignLabel: 'Campaign 02 · Narrated by Hands',
+        type: 'single',
+        pinned: false,
+        isPackshot: false,
+        title: 'Object & Ceramic Still-Life',
+        titleFa: 'تعادلِ سرامیک و نقره',
+        cover: 'assets/campaigns/c2/c2_still_ceramics.jpg',
+        slides: [{ src: 'assets/campaigns/c2/c2_still_ceramics.jpg', alt: 'ASAR Imprint Ring Trio tucked between matte white ceramic saucers beside river stone' }],
+        skus: ['ASAR Imprint Ring Trio'],
+        likes: 431,
+        captionFa: 'شیءِ روزمره، مجسمهٔ پوشیدنی.\nست سه‌تایی انگشترِ «اثر» — هر خطِ آن، ردِ فشارِ انگشتان در مومِ خام است.',
+        captionEn: 'Everyday vessel, wearable sculpture. ASAR Imprint Ring Trio — each wave preserves the quiet pressure of fingers in raw wax.',
+        hashtags: '#AsarRings #انگشتر_اثر #سائورا #زیورآلات_گالری #WearableArt #CeramicAndSilver #ContemporaryCraft',
+        notes: 'Column 3 (Gallery Object Study). Elevates 925 silver into collectible small-scale sculpture alongside raw stone and handmade ceramic.'
+      },
+
+      // ================= ROW 5 (CAMPAIGN 02 REEL + B&W CRAFT + C1 STILL LIFE) =================
+      {
+        id: 'p6',
+        campaign: 'c2',
+        campaignLabel: 'Campaign 02 · Narrated by Hands',
+        type: 'reel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Reel 02 · Light on Silver',
+        titleFa: 'ریلز · سایهٔ نور روی نقره',
+        cover: 'assets/campaigns/c2/c2_reel_keyframe.jpg',
+        video: 'assets/videos/c2_reel_narrated_by_hands.mp4',
+        views: '12.9K',
+        subtitleFa: 'نقره، به روایتِ دست‌ها',
+        subtitleEn: '925 Sterling Silver · Collection 01',
+        audioCue: '1080p Film · Native Audio',
+        slides: [{ src: 'assets/campaigns/c2/c2_reel_keyframe.jpg', alt: 'Vertical 9:16 sunlit studio macro Reel frame of ASAR Ring Trio on cotton paper' }],
+        skus: ['ASAR Imprint Ring Trio'],
+        likes: 588,
+        captionFa: 'نورِ بعدازظهر روی بافتِ نقرهٔ مات می‌لغزد.\nساخته‌شده برای آرام‌ماندن، نه شتاب‌زدن.',
+        captionEn: 'Afternoon light drifting slowly across hand-brushed 925 silver and cotton rag paper. Crafted for stillness.',
+        hashtags: '#SlowCraft #نقره_مات #سائورا #زیورآلات_دستساز #MinimalReel #925SterlingSilver #SAORASilver',
+        notes: '9:16 Campaign 02 Reel (1080p HD Video). Meditative slow studio light drift built for high saves among design lovers.'
+      },
+      {
+        id: 'p5',
+        campaign: 'c2',
+        campaignLabel: 'Campaign 02 · Narrated by Hands',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Monochrome Hands & Olive Unboxing',
+        titleFa: 'ردِ دست و بسته‌بندی زیتونی',
+        cover: 'assets/campaigns/c2/c2_mono_hands.jpg',
+        slides: [
+          { src: 'assets/campaigns/c2/c2_mono_hands.jpg', alt: 'Fine-art black-and-white study of two hands on linen wearing ASAR Ring Trio' },
+          { src: 'assets/campaigns/c2/c2_craft_packaging.jpg', alt: 'Matte moss-olive SAORA box, cotton envelope, carving wax and Kaman Pendant on travertine' }
+        ],
+        skus: ['ASAR Imprint Ring Trio', 'KAMAN Saddle Arch Pendant'],
+        likes: 496,
+        captionFa: 'از مومِ تراش‌خورده تا جعبهٔ زیتونیِ سائورا؛\nهر قطعه پیش از رسیدن به دستِ شما، بارها لمس شده است.',
+        captionEn: 'From hand-carved wax to our matte heritage-olive box — every piece is felt long before it is ever seen.',
+        hashtags: '#LuxuryUnboxing #بسته‌بندی_سائورا #سائورا #سیاه_و_سفید #هدیه_لوکس #HandcraftedSilver #IranJewelry',
+        notes: 'Column 2 (Monochrome Art Pause + Packaging Reveal). Creates tactile gifting desire around SAORA’s matte olive box.'
+      },
+      {
+        id: 'p4',
+        campaign: 'c1',
+        campaignLabel: 'Campaign 01 · The Unseen Touch',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Basalt, Leather & Folded Paper',
+        titleFa: 'بازالت، چرم و کاغذِ کتان',
+        cover: 'assets/campaigns/c1/c1_still_basalt.jpg',
+        slides: [
+          { src: 'assets/campaigns/c1/c1_still_basalt.jpg', alt: 'Nazari Void Ring and Etemad Signet on volcanic basalt beside espresso leather rein' },
+          { src: 'assets/campaigns/c1/c1_still_paper.jpg', alt: 'Lamseh Whisper Cuff draped across folded ivory cotton paper' }
+        ],
+        skus: ['NAZARI Bridle Void Ring', 'ETEMAD Signet Ring', 'LAMSEH Whisper Cuff'],
+        likes: 454,
+        captionFa: 'سردیِ سنگِ بازالت، گرمای چرمِ زین و نرمیِ نقرهٔ ۹۲۵.\nتضادهایی که تنها با انگشتان خوانده می‌شوند.',
+        captionEn: 'Raw volcanic basalt, oiled espresso leather, and folded cotton rag — textures read entirely by fingertips.',
+        hashtags: '#TactileMaterials #بازالت_و_نقره #انگشتر_نظاری #کاف_لمسه #سائورا #SculpturalJewelry #925Silver',
+        notes: 'Column 3 (Material Study). Unites equestrian leather reins and dark volcanic stone around Campaign 01 silver forms.'
+      },
+
+      // ================= ROW 6 (CAMPAIGN 01 — ORIGIN: THE UNSEEN TOUCH) =================
+      {
+        id: 'p3',
+        campaign: 'c1',
+        campaignLabel: 'Campaign 01 · The Unseen Touch',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Blind Trust · Hand & Horse',
+        titleFa: 'اعتمادِ نادیده · دست و اسب',
+        cover: 'assets/campaigns/c1/c1_equestrian_touch.jpg',
+        slides: [
+          { src: 'assets/campaigns/c1/c1_equestrian_touch.jpg', alt: 'Rider bare hand wearing Etemad signet and Lamseh cuff resting warmly on horse cheek with eyes closed' },
+          { src: 'assets/campaigns/c1/c1_reel_keyframe.jpg', video: 'assets/videos/c1_reel_unseen_touch.mp4', alt: '1080p film of rider hand brushing through dark horse mane in morning light' }
+        ],
+        skus: ['ETEMAD Blind-Trust Signet', 'LAMSEH Whisper Cuff'],
+        likes: 892,
+        captionFa: 'اسبی که نمی‌بیند، جهان را از گرمای کفِ دستِ تو می‌شناسد.\nسائورا از همین اعتمادِ خاموش متولد شد؛\nنقره‌ای برای لمس‌کردن، نه فقط دیده‌شدن.\n\nانگشتر اعتماد و کافِ لمسه.',
+        captionEn: 'A horse without sight knows the entire world through the warmth of your palm.\nSAORA was born from that silent trust — 925 silver sculpted to be felt.\n\nETEMAD Signet · LAMSEH Whisper Cuff.',
+        hashtags: '#BlindTrust #اعتماد_نادیده #اسب_نابینا #سائورا #انگشتر_اعتماد #کاف_لمسه #EquestrianSoul #SAORASilver',
+        notes: 'Column 1 (Brand Myth Anchor · Photo + 1080p HD Video Carousel). The emotional centerpiece of SAORA, designed to be mirrored in Phase 2 physical shooting with the founder’s real blind horse.'
+      },
+      {
+        id: 'p2',
+        campaign: 'c1',
+        campaignLabel: 'Campaign 01 · The Unseen Touch',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: true,
+        title: 'Campaign 01 · White-BG Catalog',
+        titleFa: 'کاتالوگ سفید · فصل اول',
+        cover: 'assets/campaigns/c1/c1_prod_1_ring.jpg',
+        slides: [
+          { src: 'assets/campaigns/c1/c1_prod_1_ring.jpg', alt: 'NAZARI Bridle Void Ring pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c1/c1_prod_2_cuff.jpg', alt: 'LAMSEH Whisper Cuff pure white studio packshot', whiteBg: true },
+          { src: 'assets/campaigns/c1/c1_prod_3_signet.jpg', alt: 'ETEMAD Blind-Trust Signet pure white studio packshot', whiteBg: true }
+        ],
+        skus: ['NAZARI Ring', 'LAMSEH Cuff', 'ETEMAD Signet'],
+        likes: 534,
+        captionFa: 'فصل اول — لمسِ نادیده (نقرهٔ ۹۲۵):\n۱. انگشتر نظاری (NAZARI)\n۲. کاف دست لمسه (LAMSEH)\n۳. انگشتر مهرِ اعتماد (ETEMAD) — با فرورفتگیِ مخصوصِ لمسِ شست.',
+        captionEn: 'Chapter 01 — The Unseen Touch (Solid 925 Silver):\n01. NAZARI Bridle Void Ring\n02. LAMSEH Whisper Cuff\n03. ETEMAD Blind-Trust Signet (sculpted with a concave thumb-rest hollow).',
+        hashtags: '#TheUnseenTouch #لمس_نادیده #انگشتر_نظاری #کاف_لمسه #انگشتر_اعتماد #سائورا #نقره_۹۲۵ #SilverCatalog',
+        notes: 'Column 2 (Pure White Gallery Pause). Clean white-BG studio packshot showcase defining SAORA’s core sculptural silver language.'
+      },
+      {
+        id: 'p1',
+        campaign: 'c1',
+        campaignLabel: 'Campaign 01 · The Unseen Touch',
+        type: 'carousel',
+        pinned: false,
+        isPackshot: false,
+        title: 'Eyes Close. Hands Remember.',
+        titleFa: 'چشم‌ها می‌بندند. دست‌ها به یاد می‌آورند.',
+        cover: 'assets/campaigns/c1/c1_editorial_eyes.jpg',
+        slides: [
+          { src: 'assets/campaigns/c1/c1_editorial_eyes.jpg', alt: 'Editorial portrait of woman in ivory linen gently covering closed eyes wearing Nazari ring and Lamseh cuff' },
+          { src: 'assets/campaigns/c1/c1_poster_manifesto.jpg', alt: 'SAORA Chapter 01 Manifesto card: Eyes Close. Hands Remember.' }
+        ],
+        skus: ['NAZARI Bridle Void Ring', 'LAMSEH Whisper Cuff'],
+        likes: 715,
+        captionFa: 'چشم‌ها می‌بندند؛ دست‌ها به یاد می‌آورند.\nآغازِ فصل اول سائورا — نقره، به روایتِ دست‌ها.',
+        captionEn: 'Eyes close. Hands remember.\nIntroducing Chapter 01 of SAORA SILVER — sculpted 925 silver known by touch.',
+        hashtags: '#EyesCloseHandsRemember #سائورا #نقره_به_روایت_دستها #زیورآلات_نقره #ArtfulSilver #IranLuxury #SAORASilver',
+        notes: 'Column 3 (Opening Manifesto Post). Hand-over-eyes gesture directly embodies the blind-horse metaphor with serene editorial grace.'
+      }
+    ];
+
+    const REELS = [
+      POSTS.find(p => p.id === 'p18'),
+      POSTS.find(p => p.id === 'p16'),
+      {
+        ...POSTS.find(p => p.id === 'p3'),
+        id: 'r1',
+        type: 'reel',
+        title: 'Reel 01 · The Unseen Touch',
+        titleFa: 'ریلز · لمسِ نادیده',
+        cover: 'assets/campaigns/c1/c1_reel_keyframe.jpg',
+        video: 'assets/videos/c1_reel_unseen_touch.mp4',
+        views: '24.6K',
+        subtitleFa: 'چشم‌ها می‌بندند. دست‌ها به یاد می‌آورند.',
+        subtitleEn: 'Eyes close. Hands remember.',
+        audioCue: '1080p Film · Native Audio',
+        slides: [{ src: 'assets/campaigns/c1/c1_reel_keyframe.jpg', alt: 'Campaign 01 Reel frame of silver-adorned hand gliding through dark horse mane' }],
+        notes: 'Campaign 01 Flagship Launch Reel (1080p HD Video). Slow sensory motion of hand gliding through a dark horse’s mane in morning light.'
+      },
+      POSTS.find(p => p.id === 'p6'),
+      POSTS.find(p => p.id === 'p12')
+    ];
+
+    const PACKSHOTS = [
+      { id: 's1', camp: 'c1', name: 'NAZARI Bridle Void Ring', fa: 'انگشتر نظاری', img: 'assets/campaigns/c1/c1_prod_1_ring.jpg', note: 'Solid 925 Sterling Silver · Open sculptural bridle curve · Satin brushed exterior & mirror inner edge.' },
+      { id: 's2', camp: 'c1', name: 'LAMSEH Whisper Cuff', fa: 'کاف دست لمسه', img: 'assets/campaigns/c1/c1_prod_2_cuff.jpg', note: 'Solid 925 Sterling Silver · Intertwined twin ribbons echoing mane motion & SAORA S-curve.' },
+      { id: 's3', camp: 'c1', name: 'ETEMAD Blind-Trust Signet', fa: 'انگشتر اعتماد', img: 'assets/campaigns/c1/c1_prod_3_signet.jpg', note: 'Solid 925 Sterling Silver · Ergonomic molten signet with concave thumb-rest hollow made to be stroked.' },
+      { id: 's4', camp: 'c2', name: 'SADA Echo Ear Cuff & Stud', fa: 'اییرکاف و میخی صدا', img: 'assets/campaigns/c2/c2_prod_1_earcuff.jpg', note: 'Solid 925 Sterling Silver · Fluid wrap cuff & droplet stud inspired by an attentive horse ear.' },
+      { id: 's5', camp: 'c2', name: 'KAMAN Saddle Arch Pendant', fa: 'آویز کمان', img: 'assets/campaigns/c2/c2_prod_2_pendant.jpg', note: 'Solid 925 Sterling Silver · Sculptural crescent arch on dark espresso braided cord.' },
+      { id: 's6', camp: 'c2', name: 'ASAR Imprint Ring Trio', fa: 'ست سه‌تایی اثر', img: 'assets/campaigns/c2/c2_prod_3_stack.jpg', note: 'Solid 925 Sterling Silver · Three interlocking undulating wax-carved stacking bands.' },
+      { id: 's7', camp: 'c3', name: 'REKAB Stirrup Link Bracelet', fa: 'دستبند رکاب', img: 'assets/campaigns/c3/c3_prod_1_bracelet.jpg', note: 'Solid 925 Sterling Silver · Hand-cast organic stirrup links with curved bar toggle clasp.' },
+      { id: 's8', camp: 'c3', name: 'OFOGH Horizon Double Ring', fa: 'انگشتر افق', img: 'assets/campaigns/c3/c3_prod_2_doublering.jpg', note: 'Solid 925 Sterling Silver · Architectural twin wave arches with brushed & mirror contrast.' },
+      { id: 's9', camp: 'c3', name: 'YAL Crest Drop Earrings', fa: 'گوشواره یال', img: 'assets/campaigns/c3/c3_prod_3_drops.jpg', note: 'Solid 925 Sterling Silver · Elongated sinuous S-curve sculptural drops catching candlelight.' }
+    ];
+
+    // ================= RENDER VECTOR STORY HIGHLIGHTS =================
+    const highlightsRow = document.getElementById('highlightsRow');
+    HIGHLIGHTS.forEach((hl, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hl-btn';
+      btn.setAttribute('aria-label', `Open ${hl.label} highlight (${hl.slides.length} stories)`);
+      btn.innerHTML = `
+        <span class="hl-ring">
+          <span class="hl-core hl-core--${hl.tone}">${hl.svg}</span>
+          <span class="hl-count" aria-hidden="true">${hl.slides.length}</span>
+        </span>
+        <span class="hl-label">${hl.label}</span>
+        <span class="hl-label-fa">${hl.labelFa}</span>
+      `;
+      btn.addEventListener('click', () => openHighlight(idx, 0));
+      highlightsRow.appendChild(btn);
+    });
+
+    // ================= RENDER FEED GRID =================
+    let activeTab = 'posts';
+    let activeFilter = 'all';
+    const feedGrid = document.getElementById('feedGrid');
+    const postCountStat = document.getElementById('postCountStat');
+
+    function renderGrid() {
+      feedGrid.innerHTML = '';
+      feedGrid.className = 'feed-grid' + (activeTab === 'reels' ? ' feed-grid--reels' : '');
+
+      if (activeTab === 'posts') {
+        const items = POSTS.filter(p => {
+          if (activeFilter === 'all') return true;
+          if (activeFilter === 'packshot') return p.isPackshot;
+          return p.campaign === activeFilter;
+        });
+        postCountStat.textContent = String(items.length);
+
+        for (const post of items) {
+          const isCS = post.campaign === 'cs';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile';
+          btn.setAttribute('aria-label', `Open ${post.title}`);
+          btn.innerHTML = `
+            <img src="${post.cover}" alt="${post.title}" loading="lazy">
+            <span class="tile-camp-tag ${isCS ? 'tile-camp-tag--cs' : ''}">${isCS ? 'COMING SOON' : post.campaign.toUpperCase()}</span>
+            <span class="tile-badges">
+              ${post.pinned ? `<span class="tile-icon" title="Pinned"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l5 5-4 4 1 6-5-3-5 5-1-1 5-5-3-5 6 1 4-4-3-3z"/></svg></span>` : ''}
+              ${post.type === 'carousel' ? `<span class="tile-icon" title="Carousel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 17V5a2 2 0 0 1 2-2h12"/></svg></span>` : ''}
+              ${post.type === 'reel' ? `<span class="tile-icon" title="Reel"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 19 12 8 19 8 5"/></svg></span>` : ''}
+            </span>
+            ${post.views ? `<span class="reel-views">▶ ${post.views}</span>` : ''}
+            <span class="tile-hover">
+              <span class="tile-hover-title">${post.title}</span>
+              <span class="tile-hover-fa">${post.titleFa}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => openPostModal(post));
+          feedGrid.appendChild(btn);
+        }
+      } else if (activeTab === 'reels') {
+        for (const reel of REELS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile';
+          btn.setAttribute('aria-label', `Play ${reel.title}`);
+          btn.innerHTML = `
+            <img src="${reel.cover}" alt="${reel.title}" loading="lazy">
+            <span class="tile-camp-tag ${reel.campaign === 'cs' ? 'tile-camp-tag--cs' : ''}">${reel.campaign === 'cs' ? 'TEASER REEL' : reel.campaign.toUpperCase() + ' · REEL'}</span>
+            <span class="reel-views">▶ ${reel.views}</span>
+            <span class="tile-hover">
+              <span class="tile-hover-title">${reel.title}</span>
+              <span class="tile-hover-fa">${reel.titleFa}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => openPostModal(reel));
+          feedGrid.appendChild(btn);
+        }
+      } else {
+        for (const sku of PACKSHOTS) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tile';
+          btn.style.background = '#FFFFFF';
+          btn.setAttribute('aria-label', `Inspect ${sku.name}`);
+          btn.innerHTML = `
+            <img src="${sku.img}" alt="${sku.name}" loading="lazy">
+            <span class="tile-camp-tag">${sku.camp.toUpperCase()} · 925</span>
+            <span class="tile-hover">
+              <span class="tile-hover-title">${sku.name}</span>
+              <span class="tile-hover-fa">${sku.fa}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => openPostModal({
+            id: sku.id,
+            campaignLabel: `${sku.camp.toUpperCase()} · White-BG Studio Packshot`,
+            type: 'single',
+            title: sku.name,
+            slides: [{ src: sku.img, alt: sku.name, whiteBg: true }],
+            skus: [sku.name, 'Solid 925 Sterling Silver', 'Collection 01'],
+            likes: 320,
+            captionFa: `${sku.fa} — نقرهٔ ۹۲۵ دست‌تراش\nنمای استودیویی سفید برای نمایش دقیق فرم و پرداخت سطح.`,
+            captionEn: `${sku.name}\n${sku.note}`,
+            hashtags: '#SAORASilver #سائورا #نقره_۹۲۵ #SculpturalSilver #Collection01 #IranJewelry',
+            notes: 'Pure white studio packshot establishing exact silhouette proportions and brushed satin 925 silver finish.'
+          }));
+          feedGrid.appendChild(btn);
+        }
+      }
+    }
+
+    // ================= POST MODAL + ACCESSIBLE SCROLL-SNAP CAROUSEL =================
+    const postDialog = document.getElementById('postDialog');
+    const track = document.getElementById('carouselTrack');
+    const markersNav = document.getElementById('carouselMarkers');
+    const controlsWrap = document.getElementById('carouselControls');
+    const prevBtn = controlsWrap.querySelector('[data-direction="previous"]');
+    const nextBtn = controlsWrap.querySelector('[data-direction="next"]');
+    const statusRegion = document.getElementById('carouselStatus');
+    const likeBtn = document.getElementById('likeBtn');
+    const saveBtn = document.getElementById('saveBtn');
+
+    let currentSlideCount = 1;
+    let settledSlide = 0;
+    let scrollRaf = null;
+    let scrollFallbackTimer = null;
+
+    function getNearestSlide() {
+      if (!track.clientWidth) return 0;
+      return Math.max(0, Math.min(currentSlideCount - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    }
+
+    function updateCarouselUI(idx, announce = false) {
+      markersNav.querySelectorAll('button').forEach((b, i) => {
+        if (i === idx) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      const prevDisabled = idx <= 0;
+      const nextDisabled = idx >= currentSlideCount - 1;
+      if (prevDisabled && document.activeElement === prevBtn && !nextDisabled) nextBtn.focus();
+      if (nextDisabled && document.activeElement === nextBtn && !prevDisabled) prevBtn.focus();
+      prevBtn.disabled = prevDisabled;
+      nextBtn.disabled = nextDisabled;
+      if (announce && idx !== settledSlide) statusRegion.textContent = `Slide ${idx + 1} of ${currentSlideCount}`;
+      settledSlide = idx;
+    }
+
+    function scrollToSlide(idx) {
+      const clamped = Math.max(0, Math.min(currentSlideCount - 1, idx));
+      const targetSlide = track.children[clamped];
+      if (!targetSlide) return;
+      updateCarouselUI(clamped, false);
+      track.scrollBy({
+        left: targetSlide.offsetLeft - track.scrollLeft,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    }
+
+    prevBtn.addEventListener('click', () => scrollToSlide(getNearestSlide() - 1));
+    nextBtn.addEventListener('click', () => scrollToSlide(getNearestSlide() + 1));
+
+    track.addEventListener('scroll', () => {
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(() => {
+          updateCarouselUI(getNearestSlide(), false);
+          scrollRaf = null;
+        });
+      }
+      if (!('onscrollend' in window)) {
+        clearTimeout(scrollFallbackTimer);
+        scrollFallbackTimer = setTimeout(() => updateCarouselUI(getNearestSlide(), true), 140);
+      }
+    }, { passive: true });
+
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', () => updateCarouselUI(getNearestSlide(), true));
+    }
+
+    function openPostModal(post) {
+      track.innerHTML = '';
+      markersNav.innerHTML = '';
+      statusRegion.textContent = '';
+      settledSlide = 0;
+
+      if (post.type === 'reel') {
+        currentSlideCount = 1;
+        controlsWrap.hidden = true;
+        markersNav.hidden = true;
+        const slide = document.createElement('div');
+        slide.className = 'carousel-slide';
+        slide.innerHTML = `
+          <div class="reel-cinema" id="reelCinemaBox">
+            <video id="reelVideoEl" src="${post.video}" poster="${post.cover}" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="reel-subtitle">
+              <span class="fa">${post.subtitleFa || ''}</span>
+              <span class="en">${post.subtitleEn || ''}</span>
+            </div>
+            <div class="reel-controls">
+              <button type="button" class="reel-chip" id="toggleReelPlay">Pause</button>
+              <button type="button" class="reel-chip" id="toggleReelMute">🔇 Enable Sound · صدا</button>
+            </div>
+          </div>
+        `;
+        track.appendChild(slide);
+        const vid = slide.querySelector('#reelVideoEl');
+        const togglePlay = slide.querySelector('#toggleReelPlay');
+        const toggleMute = slide.querySelector('#toggleReelMute');
+        togglePlay.addEventListener('click', () => {
+          if (vid.paused) { vid.play().catch(() => {}); togglePlay.textContent = 'Pause'; }
+          else { vid.pause(); togglePlay.textContent = 'Play'; }
+        });
+        toggleMute.addEventListener('click', () => {
+          vid.muted = !vid.muted;
+          toggleMute.textContent = vid.muted ? '🔇 Enable Sound · صدا' : '🔊 Sound On';
+        });
+      } else {
+        currentSlideCount = post.slides.length;
+        const multi = currentSlideCount > 1;
+        controlsWrap.hidden = !multi;
+        markersNav.hidden = !multi;
+
+        post.slides.forEach((s, i) => {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide' + (s.whiteBg ? ' carousel-slide--white' : '');
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', 'slide');
+          slide.setAttribute('aria-label', `${i + 1} of ${currentSlideCount}`);
+          slide.innerHTML = s.video
+            ? `<video src="${s.video}" poster="${s.src}" controls muted loop playsinline preload="metadata"></video>`
+            : `<img src="${s.src}" alt="${s.alt}">`;
+          track.appendChild(slide);
+
+          if (multi) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            if (i === 0) dot.setAttribute('aria-current', 'true');
+            dot.addEventListener('click', () => scrollToSlide(i));
+            markersNav.appendChild(dot);
+          }
+        });
+      }
+
+      document.getElementById('postDialogMeta').textContent = `${post.title} · Tehran`;
+      document.getElementById('postCampBadge').textContent = post.campaignLabel;
+      document.getElementById('postCaptionFa').textContent = post.captionFa;
+      document.getElementById('postCaptionEn').textContent = post.captionEn;
+      document.getElementById('postHashtags').textContent = post.hashtags || '#SAORASilver #سائورا #نقره_۹۲۵';
+      document.getElementById('postNotes').textContent = post.notes;
+      document.getElementById('postTypeLabel').textContent =
+        post.type === 'reel' ? '9:16 Cinema Reel' :
+        post.slides.length > 1 ? `Carousel · ${post.slides.length} Slides` : 'Single Editorial Frame';
+
+      document.getElementById('postSkus').innerHTML = (post.skus || []).map(s => `<span class="sku-chip">${s}</span>`).join('');
+
+      likeBtn.setAttribute('aria-pressed', 'false');
+      likeBtn.firstElementChild.textContent = '♡';
+      document.getElementById('likeCount').textContent = String(post.likes || 280);
+      saveBtn.setAttribute('aria-pressed', 'false');
+      saveBtn.textContent = 'Save';
+
+      track.scrollLeft = 0;
+      updateCarouselUI(0, false);
+      postDialog.showModal();
+    }
+
+    document.getElementById('closePostBtn').addEventListener('click', () => postDialog.close());
+    postDialog.addEventListener('close', () => {
+      postDialog.querySelectorAll('video').forEach(v => { v.pause(); v.currentTime = 0; });
+    });
+
+    likeBtn.addEventListener('click', () => {
+      const liked = likeBtn.getAttribute('aria-pressed') === 'true';
+      likeBtn.setAttribute('aria-pressed', String(!liked));
+      likeBtn.firstElementChild.textContent = liked ? '♡' : '♥';
+      const countEl = document.getElementById('likeCount');
+      countEl.textContent = String(Number(countEl.textContent) + (liked ? -1 : 1));
+    });
+
+    saveBtn.addEventListener('click', () => {
+      const saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', String(!saved));
+      saveBtn.textContent = saved ? 'Save' : 'Saved ✓';
+    });
+
+    // ================= MULTI-SLIDE HIGHLIGHT STORY VIEWER =================
+    const storyDialog = document.getElementById('storyDialog');
+    const storySwitcher = document.getElementById('storySwitcher');
+    const storyPauseBtn = document.getElementById('storyPauseBtn');
+    let curHighlightIdx = 0;
+    let curSlideIdx = 0;
+    let storyTimer = null;
+    let isStoryPaused = false;
+
+    function buildSwitcher() {
+      storySwitcher.innerHTML = '';
+      HIGHLIGHTS.forEach((hl, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'story-pill';
+        b.textContent = `${hl.label} (${hl.slides.length})`;
+        if (i === curHighlightIdx) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => openHighlight(i, 0));
+        storySwitcher.appendChild(b);
+      });
+    }
+
+    function scheduleNextStory() {
+      clearTimeout(storyTimer);
+      if (isStoryPaused) return;
+      storyTimer = setTimeout(() => stepStory(1), 6200);
+    }
+
+    function renderHighlightSlide() {
+      const hl = HIGHLIGHTS[curHighlightIdx];
+      const st = hl.slides[curSlideIdx];
+      document.getElementById('storyImg').src = st.img;
+      document.getElementById('storyTitle').textContent = `${hl.label} · ${hl.labelFa}`;
+      document.getElementById('storyCounter').textContent = `${curSlideIdx + 1} / ${hl.slides.length}`;
+      document.getElementById('storyKicker').textContent = st.kicker;
+      document.getElementById('storyFa').textContent = st.fa;
+      document.getElementById('storyEn').textContent = st.en;
+      document.getElementById('storySticker').textContent = st.sticker;
+
+      document.getElementById('storyPanelTitle').textContent = `${hl.label} · ${hl.labelFa}`;
+      document.getElementById('storySlideTag').textContent = `Slide ${curSlideIdx + 1} of ${hl.slides.length}`;
+      document.getElementById('storyHighlightLogic').textContent = hl.logic;
+      document.getElementById('storyCaptionFa').textContent = st.captionFa;
+      document.getElementById('storyCaptionEn').textContent = st.captionEn;
+      document.getElementById('storyHashtags').textContent = st.hashtags;
+
+      buildSwitcher();
+
+      const bars = document.getElementById('storyBars');
+      bars.innerHTML = hl.slides.map((_, i) => `<div class="story-bar ${i < curSlideIdx ? 'is-done' : ''}"><span></span></div>`).join('');
+      requestAnimationFrame(() => {
+        const activeBar = bars.children[curSlideIdx];
+        if (activeBar && !isStoryPaused) activeBar.classList.add('is-active');
+      });
+
+      scheduleNextStory();
+    }
+
+    function stepStory(delta) {
+      const hl = HIGHLIGHTS[curHighlightIdx];
+      const next = curSlideIdx + delta;
+      if (next >= 0 && next < hl.slides.length) {
+        curSlideIdx = next;
+        renderHighlightSlide();
+      } else if (delta > 0 && curHighlightIdx < HIGHLIGHTS.length - 1) {
+        curHighlightIdx += 1;
+        curSlideIdx = 0;
+        renderHighlightSlide();
+      } else if (delta < 0 && curHighlightIdx > 0) {
+        curHighlightIdx -= 1;
+        curSlideIdx = HIGHLIGHTS[curHighlightIdx].slides.length - 1;
+        renderHighlightSlide();
+      } else if (delta > 0) {
+        storyDialog.close();
+      }
+    }
+
+    function openHighlight(hlIdx = 0, slideIdx = 0) {
+      curHighlightIdx = hlIdx;
+      curSlideIdx = slideIdx;
+      isStoryPaused = false;
+      storyPauseBtn.textContent = 'Pause';
+      if (!storyDialog.open) storyDialog.showModal();
+      renderHighlightSlide();
+    }
+
+    storyDialog.addEventListener('close', () => clearTimeout(storyTimer));
+    document.getElementById('closeStoryBtn').addEventListener('click', () => storyDialog.close());
+    document.getElementById('storyPrevBtn').addEventListener('click', () => stepStory(-1));
+    document.getElementById('storyNextBtn').addEventListener('click', () => stepStory(1));
+    document.getElementById('storyPrevFootBtn').addEventListener('click', () => stepStory(-1));
+    document.getElementById('storyNextFootBtn').addEventListener('click', () => stepStory(1));
+    storyPauseBtn.addEventListener('click', () => {
+      isStoryPaused = !isStoryPaused;
+      storyPauseBtn.textContent = isStoryPaused ? 'Resume' : 'Pause';
+      if (isStoryPaused) clearTimeout(storyTimer);
+      else renderHighlightSlide();
+    });
+
+    document.getElementById('avatarStoryBtn').addEventListener('click', () => openHighlight(0, 0));
+    document.getElementById('openStoryDirectBtn').addEventListener('click', () => openHighlight(0, 0));
+
+    // ================= LIGHT-DISMISS FALLBACK FOR SAFARI (<dialog closedby>) =================
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        dlg.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dlg); });
+        dlg.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+      }
+    }
+
+    // ================= TABS, FILTERS, MOBILE TOGGLE =================
+    document.querySelectorAll('.ig-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeTab = tab.dataset.tab;
+        document.querySelectorAll('.ig-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        activeTab = 'posts';
+        document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('.ig-tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === 'posts')));
+        renderGrid();
+      });
+    });
+
+    const toggleMobileBtn = document.getElementById('toggleMobileBtn');
+    const igShell = document.getElementById('igShell');
+    toggleMobileBtn.addEventListener('click', () => {
+      const isMobile = igShell.dataset.view === 'mobile';
+      igShell.dataset.view = isMobile ? 'desktop' : 'mobile';
+      toggleMobileBtn.setAttribute('aria-pressed', String(!isMobile));
+      toggleMobileBtn.textContent = isMobile ? 'Mobile View' : 'Desktop View';
+    });
+
+    const followBtn = document.getElementById('followBtn');
+    followBtn.addEventListener('click', () => {
+      const following = followBtn.getAttribute('aria-pressed') === 'true';
+      followBtn.setAttribute('aria-pressed', String(!following));
+      followBtn.textContent = following ? 'Follow' : 'Following';
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>

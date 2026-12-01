@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAORA SILVER — Creative Direction &amp; 3 Launch Campaigns (FA / EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Vazirmatn:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --olive: #162B02;
+      --olive-deep: #0F1F01;
+      --ivory: #F7F5F0;
+      --parchment: #EFECE5;
+      --silver: #C9CBC8;
+      --espresso: #121411;
+      --basalt: #121411;
+      --clay: #B8B0A2;
+      --ink: #121411;
+      --muted: #5A5E56;
+      --border: rgba(22, 43, 2, 0.16);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-fa: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: #E5E0D6;
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-inline-size: 100%; }
+
+    .deck {
+      inline-size: min(210mm, 100%);
+      margin-inline: auto;
+      padding-block: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    /* EXACT A4 SHEET */
+    .page {
+      inline-size: 210mm;
+      block-size: 297mm;
+      max-inline-size: 100%;
+      background: var(--ivory);
+      padding: 14mm 15mm 12mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 44px rgba(28, 29, 26, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page--cover {
+      background: var(--olive);
+      color: var(--ivory);
+      padding: 18mm 18mm;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .cover-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250, 248, 243, 0.74);
+    }
+
+    .cover-bar .fa {
+      font-family: var(--font-fa);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.82rem;
+    }
+
+    .cover-hero {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      gap: 1.35rem;
+      align-content: center;
+    }
+
+    .cover-mono {
+      inline-size: 118px;
+      block-size: auto;
+    }
+
+    .cover-h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: 2.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1.12;
+    }
+
+    .cover-h1-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-weight: 300;
+      font-size: 1.45rem;
+      color: rgba(250, 248, 243, 0.94);
+      margin: 0.4rem 0 0;
+    }
+
+    .cover-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(250, 248, 243, 0.8);
+      margin: 0.25rem 0 0;
+    }
+
+    .cover-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6mm;
+      inline-size: 100%;
+      margin-block-start: 1.5rem;
+    }
+
+    .cover-thumb {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 2px;
+      border: 1px solid rgba(250, 248, 243, 0.22);
+    }
+
+    .cover-thumb img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    /* PAGE HEADER */
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block-end: 0.65rem;
+      margin-block-end: 0.9rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .kicker {
+      display: block;
+      font-size: 0.66rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 600;
+      margin-block-end: 0.15rem;
+    }
+
+    .h2-en {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--olive);
+      line-height: 1.12;
+    }
+
+    .h2-fa {
+      margin: 0;
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: end;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--olive);
+      line-height: 1.4;
+    }
+
+    /* BILINGUAL TWO-COL */
+    .bi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.4rem;
+      align-items: start;
+    }
+
+    .en {
+      direction: ltr;
+      text-align: start;
+      font-size: 0.78rem;
+      line-height: 1.56;
+    }
+
+    .fa {
+      direction: rtl;
+      text-align: start;
+      font-family: var(--font-fa);
+      font-size: 0.78rem;
+      line-height: 1.82;
+    }
+
+    .en p, .fa p { margin: 0 0 0.5rem; }
+    .en p:last-child, .fa p:last-child { margin-bottom: 0; }
+
+    .lead-en {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      line-height: 1.38;
+      color: var(--espresso);
+      margin-block-end: 0.5rem;
+    }
+
+    .lead-fa {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.75;
+      color: var(--espresso);
+      margin-block-end: 0.5rem;
+    }
+
+    .card {
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .card--white { background: #fff; }
+    .card--olive { background: var(--olive); color: var(--ivory); border-color: transparent; }
+
+    .mini-label {
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-weight: 600;
+      margin-block-end: 0.35rem;
+      display: block;
+    }
+
+    /* TABLES */
+    table.tbl {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+      margin-block: 0.5rem;
+    }
+
+    .tbl th {
+      text-align: start;
+      background: var(--olive);
+      color: var(--ivory);
+      padding: 0.42rem 0.55rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .tbl td {
+      padding: 0.42rem 0.55rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+      background: #fff;
+    }
+
+    .tbl tr:nth-child(even) td { background: #FCFBF8; }
+
+    .tbl .fa-cell {
+      font-family: var(--font-fa);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.68;
+      color: var(--espresso);
+    }
+
+    /* PACKSHOT TRIO */
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-block: 0.65rem;
+    }
+
+    .pack-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .pack-card img {
+      inline-size: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .pack-meta {
+      padding: 0.55rem 0.65rem;
+      border-block-start: 1px solid var(--border);
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .pack-meta strong {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--olive);
+      line-height: 1.2;
+    }
+
+    .pack-meta .fa-n {
+      font-family: var(--font-fa);
+      direction: rtl;
+      font-size: 0.74rem;
+      color: var(--espresso);
+      font-weight: 500;
+    }
+
+    .pack-meta span.desc {
+      font-size: 0.67rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* CAMPAIGN EDITORIAL SPREAD (6 IMAGES) */
+    .spread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-block: 0.4rem 0.65rem;
+    }
+
+    .shot {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #fff;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .shot-img {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--parchment);
+    }
+
+    .shot-img img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .shot-cap {
+      padding: 0.35rem 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.64rem;
+      color: var(--muted);
+      border-block-start: 1px solid var(--border);
+    }
+
+    .shot-cap .fa-s {
+      font-family: var(--font-fa);
+      direction: rtl;
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    /* MINI 15-POST FEED MOCKUP */
+    .mini-feed {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.3rem;
+      margin-block: 0.35rem;
+    }
+
+    .mini-feed img {
+      inline-size: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    /* REELS PROMPT GRID */
+    .reel-row {
+      display: grid;
+      grid-template-columns: 98px 1fr;
+      gap: 0.85rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.65rem;
+      align-items: start;
+    }
+
+    .reel-row img {
+      inline-size: 98px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .reel-prompt {
+      font-size: 0.69rem;
+      line-height: 1.48;
+      color: var(--espresso);
+      background: var(--parchment);
+      padding: 0.45rem 0.6rem;
+      border-radius: 3px;
+      margin-block: 0.3rem;
+    }
+
+    .p-foot {
+      margin-block-start: auto;
+      padding-block-start: 0.55rem;
+      border-block-start: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .body-stack {
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+    }
+
+    .portal-bar {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: rgba(22, 43, 2, 0.97);
+      color: var(--ivory);
+      padding: 0.6rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .portal-bar a, .portal-bar button {
+      font-size: 0.76rem;
+      color: var(--ivory);
+      text-decoration: none;
+      background: rgba(250, 248, 243, 0.12);
+      border: 1px solid rgba(250, 248, 243, 0.24);
+      border-radius: 999px;
+      padding: 0.34rem 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .portal-bar a.cta {
+      background: var(--ivory);
+      color: var(--olive);
+      font-family: var(--font-fa);
+      font-weight: 600;
+    }
+
+    @media print {
+      .portal-bar { display: none !important; }
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        background: var(--ivory);
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .deck {
+        padding: 0;
+        gap: 0;
+        inline-size: 210mm;
+      }
+      .page {
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="portal-bar" aria-label="SAORA Client Portal">
+    <span style="font-family: var(--font-serif); letter-spacing: 0.14em; font-size: 0.98rem;">SAORA SILVER · CREATIVE DIRECTION DECK</span>
+    <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+      <a href="index.html">← Instagram Sandbox</a>
+      <a href="guideline.html">Visual Guideline (EN/FA)</a>
+      <button type="button" onclick="window.print()">Save PDF</button>
+    </div>
+  </nav>
+  <main class="deck">
+
+    <!-- PAGE 1: COVER -->
+    <section class="page page--cover">
+      <div class="cover-bar">
+        <span>SAORA SILVER · CREATIVE DIRECTION &amp; LAUNCH CAMPAIGNS</span>
+        <span class="fa">استراتژی هویت بصری و سه کمپین لانچ</span>
+      </div>
+
+      <div class="cover-hero">
+        <img class="cover-mono" src="assets/brand/saora-monogram-ivory.png" alt="SAORA Monogram">
+        <div>
+          <h1 class="cover-h1">THE UNSEEN TOUCH</h1>
+          <div class="cover-h1-fa">لمسِ نادیده · نقره، به روایتِ دست‌ها</div>
+          <p class="cover-sub">Full Visual Direction, Instagram Strategy &amp; 3 Product-First Campaigns</p>
+        </div>
+
+        <div class="cover-strip">
+          <div class="cover-thumb"><img src="assets/campaigns/c1/c1_equestrian_touch.jpg" alt="Campaign 1"></div>
+          <div class="cover-thumb"><img src="assets/campaigns/c2/c2_still_ceramics.jpg" alt="Campaign 2"></div>
+          <div class="cover-thumb"><img src="assets/campaigns/c3/c3_editorial_camp.jpg" alt="Campaign 3"></div>
+        </div>
+      </div>
+
+      <div class="cover-bar">
+        <span>@SAORASTUDIOJEW · TEHRAN · COLLECTION 01</span>
+        <span class="fa">نسخهٔ دوزبانه · فارسی و انگلیسی</span>
+      </div>
+    </section>
+
+    <!-- PAGE 2: BRAND THESIS & REFERENCE SYNTHESIS -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">01 · Core Brand Thesis</span>
+          <h2 class="h2-en">The Blind Horse &amp; Differentiation</h2>
+        </div>
+        <h2 class="h2-fa">۰۱ · ایدهٔ مرکزی: اسبِ نابینا و تمایز برند</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="en">
+            <p class="lead-en">A blind horse does not read the world through eyes — it knows the world through warmth, weight, breath, sound, and absolute trust in the rider's hands.</p>
+            <p>Most equestrian jewelry falls into literal horse-head clichés or borrowed European diamond luxury. SAORA owns an untouched territory: <strong>sculptural 925 sterling silver shaped to be felt rather than merely displayed</strong>—every curve echoing a bridle arch, a wind-swept mane, or a smooth concave thumb hollow.</p>
+          </div>
+          <div class="fa">
+            <p class="lead-fa">اسبِ نابینا جهان را با چشم نمی‌بیند؛ با گرمای کفِ دست، وزن، نفس، صدا و اعتمادِ مطلق به دستِ سوارکار می‌شناسد.</p>
+            <p>برخلاف کلیشه‌های تکراریِ نعل و سرِ اسب یا زرق‌وبرق طلا و الماس، سائورا یک قلمرو منحصربه‌فرد می‌سازد: <strong>نقرهٔ ۹۲۵ مجسمه‌وار که پیش از دیده‌شدن، برای لمس‌شدن طراحی شده است</strong>—هر انحنا یادآور خطِ عنان، حرکتِ یال یا فرورفتگیِ آرام زیر انگشت شست است.</p>
+          </div>
+        </div>
+
+        <div class="card card--olive">
+          <div class="bi">
+            <div class="en" style="color: rgba(250,248,243,0.92);">
+              <span class="mini-label" style="color: #D8C7B6;">CRITICAL BIO FIX · ORIGINALITY</span>
+              SAORA's draft bio (<em>"Objects to feel. Stories to keep"</em>) echoed <code>@juststudio.jewelry</code> (<em>"Objects to wear. Stories to keep"</em>). We keep her authentic Persian anchor <strong>«نقره، به روایتِ دست‌ها»</strong> and upgrade the English line to: <strong>"Sculpted 925 Silver · Known by Touch · Born of blind trust · Tehran"</strong> (removing the off-brand 💗 emoji).
+            </div>
+            <div class="fa" style="color: rgba(250,248,243,0.95);">
+              <span class="mini-label" style="color: #D8C7B6; direction: ltr; text-align: end;">اصلاح کلیدی بیو · تمایز از رفرنس</span>
+              بیوی اولیه (<em>Objects to feel. Stories to keep</em>) شباهت زیادی به رفرنس <code>@juststudio.jewelry</code> داشت. جملهٔ درخشان فارسی <strong>«نقره، به روایتِ دست‌ها»</strong> را حفظ می‌کنیم و بخش انگلیسی را به شعار اختصاصی سائورا ارتقا می‌دهیم و ایموجی صورتی (💗) را حذف می‌کنیم تا وقار زیتونی-نقره‌ای حفظ شود.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="mini-label">REFERENCE SYNTHESIS MATRIX · تلفیق هوشمندانهٔ دو رفرنس بدون کپی‌برداری</span>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Layer / لایه</th>
+                <th>From <code>@toti.equestrian</code></th>
+                <th>From <code>@juststudio.jewelry</code></th>
+                <th>Uniquely SAORA / امضای اختصاصی سائورا</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Soul &amp; Story</strong></td>
+                <td>Real rider founder, tribute to her horse, authentic stable community</td>
+                <td>Poetic craft manifesto, presence &amp; absence, personal artifacts</td>
+                <td class="fa-cell"><strong>اسبِ نابینا:</strong> لوکسِ حسی بر پایهٔ لمس، گرما، صدا و اعتمادِ بی‌کلام میان دست و اسب.</td>
+              </tr>
+              <tr>
+                <td><strong>Material &amp; Form</strong></td>
+                <td>Refined equine ergonomics (rein, stirrup, crest) without clichés</td>
+                <td>Hand-carved wax, sculptural solid 925 silver, negative space</td>
+                <td class="fa-cell">انحناهای روانِ حرف S در نقرهٔ ۹۲۵ مات، قوس دهنه و فرورفتگیِ مخصوص لمس شست.</td>
+              </tr>
+              <tr>
+                <td><strong>Color &amp; Light</strong></td>
+                <td>Warm olive, ivory, saddle espresso, golden hour &amp; candlelight</td>
+                <td>Cool brushed silver, basalt stone, cotton paper, B&amp;W pauses</td>
+                <td class="fa-cell">تعادل زیتونی اصیل (<code>#4A5141</code>)، عاجی (<code>#FAF8F3</code>)، نقرهٔ ۹۲۵ و قهوه‌ای چرم زین.</td>
+              </tr>
+              <tr>
+                <td><strong>Human Framing</strong></td>
+                <td>Rider hands on horse coat/mane, stable-to-evening elegance</td>
+                <td>Faceless studies, hand over eyes, jawline &amp; collarbone macros</td>
+                <td class="fa-cell"><strong>وقار بومی ایران:</strong> تمرکز بر دست‌ها، چشمان بسته، نیم‌رخ و پوشش کتانِ مدرن و شیک.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Creative Direction Strategy</span>
+        <span>02 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 3: IRAN MARKET & INSTAGRAM ARCHITECTURE -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">02 · Iran Market &amp; Instagram Engine</span>
+          <h2 class="h2-en">Content Pillars, Voice &amp; ASMR Reels</h2>
+        </div>
+        <h2 class="h2-fa">۰۲ · معماری اینستاگرام، بازار ایران و استراتژی ریلز</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="card en">
+            <span class="mini-label">MODEST-BY-DESIGN LUXURY (IRAN)</span>
+            <p>By framing hands, wrists, ears, collarbones, closed eyes, and oversized linen/olive tailoring, SAORA achieves international gallery prestige while feeling 100% native and effortless for Iran's Instagram audience and local shoots.</p>
+            <p><strong>Naming System:</strong> Persian poetic roots with clean Latin transliteration (<em>Nazari, Lamseh, Etemad, Sada, Kaman, Asar, Rekab, Ofogh, Yal</em>).</p>
+          </div>
+          <div class="card fa">
+            <span class="mini-label" style="direction: ltr; text-align: end;">زیبایی‌شناسی متناسب با بازار ایران</span>
+            <p>تمرکز قاب‌بندی بر دست‌ها، مچ، گوش، نیم‌رخ، چشمان بسته و استایل کتان و پالتوی زیتونی باعث می‌شود تصاویر هم در تراز گالری‌های جهانی باشند و هم کاملاً اصیل و بدون محدودیت برای اینستاگرام ایران.</p>
+            <p><strong>نام‌گذاری قطعات:</strong> نام‌های کوتاه و شاعرانهٔ فارسی با نگارش لاتینِ شیک (<em>نظاری، لمسه، اعتماد، صدا، کمان، اثر، رکاب، افق، یال</em>).</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="mini-label">FIVE CONTENT PILLARS · پنج ستون محتوایی اینستاگرام</span>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Pillar / ستون محتوا</th>
+                <th>Share</th>
+                <th>Role (EN)</th>
+                <th>نقش در استراتژی (فارسی)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Sensory &amp; Blind Horse</strong></td>
+                <td>25%</td>
+                <td>Emotional myth, saves &amp; shares</td>
+                <td class="fa-cell">خلق هویت متمایز، پیوند عاطفی و افزایش Save/Share از طریق ریلزهای حسی و کلوزآپ دست و اسب.</td>
+              </tr>
+              <tr>
+                <td><strong>2. White-BG Sculptural SKUs</strong></td>
+                <td>25%</td>
+                <td>Form clarity &amp; purchase intent</td>
+                <td class="fa-cell">نمایش دقیق فرم و بافت نقرهٔ ۹۲۵ در پس‌زمینهٔ سفید گالری برای اعتماد و تصمیم خرید.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Tactile Object Still-Life</strong></td>
+                <td>20%</td>
+                <td>Gallery-grade brand elevation</td>
+                <td class="fa-cell">چیدمان نقره کنار سنگ بازالت، سرامیک مات، کاغذ کتان و چرم برای تثبیت جایگاه هنری برند.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Equestrian Lifestyle</strong></td>
+                <td>20%</td>
+                <td>Rider community trust &amp; versatility</td>
+                <td class="fa-cell">پیوند با جامعهٔ سوارکاری تهران/لواسان و نمایش کاربرد قطعات از باشگاه تا مهمانی شب.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Craft, Packaging &amp; Notes</strong></td>
+                <td>10%</td>
+                <td>Authority, gifting &amp; launch waitlist</td>
+                <td class="fa-cell">پشت‌صحنهٔ موم‌تراشی، رونمایی جعبهٔ زیتونی سائورا و کارت‌های اطلاع‌رسانی پیش‌نمایش.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bi">
+          <div class="card card--white en">
+            <span class="mini-label">REELS &amp; ASMR SOUNDSCAPE (SECRET WEAPON)</span>
+            <p>Because the concept is rooted in perceiving without sight, <strong>sound is half the experience</strong>. Avoid trending pop audio. Use organic ASMR layers: quiet horse breath, hooves on earth, oiled leather creak, brushed silver touching ceramic, over one sustained cello or minimal piano note.</p>
+            <p><strong>6 Story Highlights:</strong> <code>STORY</code> · <code>COLL. 01</code> · <code>CRAFT</code> · <code>STABLE</code> · <code>925 SILVER</code> · <code>ORDER</code></p>
+          </div>
+          <div class="card card--white fa">
+            <span class="mini-label" style="direction: ltr; text-align: end;">صداگذاری حسی در ریلزها (برگ برنده)</span>
+            <p>چون هستهٔ برند «درک جهان بدون دیدن» است، <strong>صدا نیمی از تجربهٔ سائوراست</strong>. به‌جای موسیقی‌های ترند و شلوغ، از صداهای واقعی ASMR استفاده می‌کنیم: نفس آرام اسب، صدای چرم زین، تماس نقره با سرامیک و تک‌نت‌های آرام ویولنسل.</p>
+            <p><strong>۶ هایلایت ثابت:</strong> روایت · کالکشن ۱ · ساخت · اصطبل · عیار ۹۲۵ · سفارش</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Instagram Architecture</span>
+        <span>03 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 4: HYBRID AI -> PHYSICAL ROADMAP & 15-POST LAUNCH GRID -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">03 · Production Roadmap &amp; Feed Preview</span>
+          <h2 class="h2-en">AI Launch → Real Riding Camp</h2>
+        </div>
+        <h2 class="h2-fa">۰۳ · نقشهٔ تولید ترکیبی و نمای کلی فید ۱۵ پستی</h2>
+      </header>
+
+      <div class="body-stack">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Phase / فاز</th>
+              <th>Mix / ترکیب</th>
+              <th>Execution Focus (EN)</th>
+              <th>اجرای عملی (فارسی)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phase 1</strong><br>Weeks 1–4</td>
+              <td>100% AI + Type</td>
+              <td>Product-first white-BG SKUs → 3 editorial teaser campaigns to build waitlist &amp; mystery before casting finishes.</td>
+              <td class="fa-cell">تولید پک‌شات‌های سفید و اجرای ۳ کمپین مفهومی با هوش مصنوعی برای ساخت جهان برند و جمع‌آوری لیست انتظار پیش از لانچ.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 2</strong><br>Weeks 5–8</td>
+              <td>60% Real / 40% AI</td>
+              <td>Shoot actual 925 prototypes + golden-hour riding-camp stills &amp; ASMR video with her real blind horse; extend backdrops with AI.</td>
+              <td class="fa-cell">عکاسی و فیلم‌برداری واقعی از قطعات نقره و <strong>اسب نابینای واقعی</strong> در باشگاه سوارکاری (نور غروب + صدای طبیعی) کنار پس‌زمینه‌های تکمیلی AI.</td>
+            </tr>
+            <tr>
+              <td><strong>Phase 3</strong><br>Month 3+</td>
+              <td>50% Community / 50% AI</td>
+              <td>Seed pieces to 5–8 Iranian riders, architects &amp; stylists; riding-club private trunk show + AI prototyping for Collection 02.</td>
+              <td class="fa-cell">همکاری با سوارکاران و طراحان منتخب، ایونت خصوصی در باشگاه یا گالری و تست فرم‌های کالکشن دوم پیش از ریخته‌گری.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div>
+          <span class="mini-label">FULL 15-POST CURATED LAUNCH GRID · نمای کلی ۱۵ پست طراحی‌شده در سندباکس اینستاگرام</span>
+          <div class="mini-feed">
+            <img src="assets/campaigns/c3/c3_editorial_camp.jpg" alt="P15">
+            <img src="assets/campaigns/c3/c3_poster_launch.jpg" alt="P14">
+            <img src="assets/campaigns/c3/c3_evening_table.jpg" alt="P13">
+            <img src="assets/campaigns/c3/c3_reel_keyframe.jpg" alt="P12">
+            <img src="assets/campaigns/c3/c3_prod_1_bracelet.jpg" alt="P11">
+
+            <img src="assets/campaigns/c3/c3_still_tack.jpg" alt="P10">
+            <img src="assets/campaigns/c2/c2_editorial_profile.jpg" alt="P9">
+            <img src="assets/campaigns/c2/c2_prod_2_pendant.jpg" alt="P8">
+            <img src="assets/campaigns/c2/c2_still_ceramics.jpg" alt="P7">
+            <img src="assets/campaigns/c2/c2_reel_keyframe.jpg" alt="P6">
+
+            <img src="assets/campaigns/c2/c2_mono_hands.jpg" alt="P5">
+            <img src="assets/campaigns/c1/c1_still_basalt.jpg" alt="P4">
+            <img src="assets/campaigns/c1/c1_equestrian_touch.jpg" alt="P3">
+            <img src="assets/campaigns/c1/c1_prod_1_ring.jpg" alt="P2">
+            <img src="assets/campaigns/c1/c1_editorial_eyes.jpg" alt="P1">
+          </div>
+        </div>
+
+        <div class="bi">
+          <div class="en" style="color: var(--muted);">
+            <strong>3-Column Breathing Rule:</strong> Every row pairs a <em>Warm Living Frame</em> (Col 1) with a <em>White-BG Packshot / Monochrome / Olive Pause</em> (Col 2) and a <em>Tactile Material or Skin Study</em> (Col 3).
+          </div>
+          <div class="fa" style="color: var(--muted);">
+            <strong>قاعدهٔ تنفس سه‌ستونه:</strong> هر ردیف گرید از ترکیب یک <em>قاب زنده و گرم</em> (ستون ۱)، یک <em>تنفس گالری سفید یا زیتونی</em> (ستون ۲) و یک <em>مطالعهٔ بافت و جزئیات</em> (ستون ۳) شکل می‌گیرد.
+          </div>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Production Roadmap</span>
+        <span>04 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 5: CAMPAIGN 01 — CONCEPT & WHITE-BG MASTER PACKSHOTS -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">04 · Campaign 01 — White-BG Master Products</span>
+          <h2 class="h2-en">The Unseen Touch</h2>
+        </div>
+        <h2 class="h2-fa">۰۴ · کمپین اول: لمسِ نادیده (پک‌شات‌های سفید مرجع)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="en">
+            <p class="lead-en">Origin Story &amp; Sensory Awakening — introducing SAORA through touch before sight.</p>
+            <p>All Campaign 01 imagery originates from these three pure-white studio 925 sterling silver sculptures, establishing organic equestrian curves and tactile weight before stepping into the stable.</p>
+          </div>
+          <div class="fa">
+            <p class="lead-fa">داستان پیدایش و بیداری حسی — معرفی سائورا از دریچهٔ لمس پیش از دیدن.</p>
+            <p>تمامی تصاویر کمپین اول مستقیماً بر پایهٔ همین سه پک‌شات سفیدِ نقرهٔ ۹۲۵ تولید شده‌اند تا پیوستگی دقیق فرم محصول از کاتالوگ سفید تا ادیتوریال حفظ شود.</p>
+          </div>
+        </div>
+
+        <div class="pack-grid">
+          <article class="pack-card">
+            <img src="assets/campaigns/c1/c1_prod_1_ring.jpg" alt="NAZARI Ring">
+            <div class="pack-meta">
+              <strong>NAZARI Bridle Void Ring</strong>
+              <span class="fa-n">انگشتر نظاری</span>
+              <span class="desc">Asymmetrical open-curve 925 silver echoing a horse's cheekbone &amp; rein line. Satin brushed exterior with mirror inner edge.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c1/c1_prod_2_cuff.jpg" alt="LAMSEH Cuff">
+            <div class="pack-meta">
+              <strong>LAMSEH Whisper Cuff</strong>
+              <span class="fa-n">کاف دست لمسه</span>
+              <span class="desc">Intertwined twin solid-silver ribbons echoing wind-swept mane flow &amp; the SAORA calligraphic S-curve.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c1/c1_prod_3_signet.jpg" alt="ETEMAD Signet">
+            <div class="pack-meta">
+              <strong>ETEMAD Blind-Trust Signet</strong>
+              <span class="fa-n">انگشتر مهر اعتماد</span>
+              <span class="desc">Molten ergonomic silver signet with a smooth concave thumb-hollow designed to be stroked without looking.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="bi">
+            <div class="en">
+              <span class="mini-label">SAMPLE CAPTION · CAMPAIGN 01</span>
+              "A horse without sight knows the entire world through the warmth of your palm. SAORA was born from that silent trust — 925 silver sculpted to be felt."
+            </div>
+            <div class="fa">
+              <span class="mini-label" style="direction: ltr; text-align: end;">نمونه کپشن فارسی · کمپین اول</span>
+              «اسبی که نمی‌بیند، جهان را از گرمای کفِ دستِ تو می‌شناسد. سائورا از همین اعتمادِ خاموش متولد شد؛ نقره‌ای برای لمس‌کردن، نه فقط دیده‌شدن.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 01 Products</span>
+        <span>05 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 6: CAMPAIGN 01 — VISUAL SPREAD -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">Campaign 01 · Editorial, Still-Life, Reel &amp; Story</span>
+          <h2 class="h2-en">The Unseen Touch — Visual Rollout</h2>
+        </div>
+        <h2 class="h2-fa">اجرای کامل بصری کمپین اول (ادیتوریال، استوری و ریلز)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="spread-grid">
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_editorial_eyes.jpg" alt="Eyes Covered"></div>
+            <figcaption class="shot-cap"><span>Editorial · Hand Over Eyes</span><span class="fa-s">پست ادیتوریال</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_equestrian_touch.jpg" alt="Horse Touch"></div>
+            <figcaption class="shot-cap"><span>Blind Trust · Hand &amp; Horse</span><span class="fa-s">دست و اسب</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_still_basalt.jpg" alt="Basalt Still Life"></div>
+            <figcaption class="shot-cap"><span>Still-Life · Basalt &amp; Rein</span><span class="fa-s">بازالت و چرم</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_still_paper.jpg" alt="Cotton Paper"></div>
+            <figcaption class="shot-cap"><span>Carousel · Folded Paper</span><span class="fa-s">کاغذ کتان</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_poster_manifesto.jpg" alt="Manifesto Card"></div>
+            <figcaption class="shot-cap"><span>Carousel · Brand Manifesto</span><span class="fa-s">مانیفست برند</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c1/c1_story_visual.jpg" alt="Story 01"></div>
+            <figcaption class="shot-cap"><span>9:16 Story · Palm &amp; Olive</span><span class="fa-s">استوری ۹:۱۶</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 01 Visuals</span>
+        <span>06 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 7: CAMPAIGN 02 — CONCEPT & WHITE-BG MASTER PACKSHOTS -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">05 · Campaign 02 — White-BG Master Products</span>
+          <h2 class="h2-en">Narrated by Hands</h2>
+        </div>
+        <h2 class="h2-fa">۰۵ · کمپین دوم: به روایتِ دست‌ها (پک‌شات‌های سفید مرجع)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="en">
+            <p class="lead-en">Sculptural Silver Craft, Wax &amp; Presence — uniting gallery minimalism with human warmth.</p>
+            <p>Channeling contemporary design-monograph restraint (ceramic vessels, raw travertine, monochrome hands, and matte Heritage Olive packaging), Campaign 02 proves SAORA's artisanal depth in solid 925 silver.</p>
+          </div>
+          <div class="fa">
+            <p class="lead-fa">هنر نقره‌سازی، موم‌تراشی و حضور — پیوند مینیمالیسم گالری با گرمای دستِ سازنده.</p>
+            <p>کمپین دوم با تمرکز بر ظروف سرامیکی، سنگ تراورتن، پرتره‌های سیاه‌وسفید دست و رونمایی جعبهٔ زیتونی سائورا، جایگاه هنری و کلکسیونی قطعات را تثبیت می‌کند.</p>
+          </div>
+        </div>
+
+        <div class="pack-grid">
+          <article class="pack-card">
+            <img src="assets/campaigns/c2/c2_prod_1_earcuff.jpg" alt="SADA Ear Cuff">
+            <div class="pack-meta">
+              <strong>SADA Echo Ear Cuff &amp; Stud</strong>
+              <span class="fa-n">اییرکاف و میخی صدا</span>
+              <span class="desc">Molten sculptural wrap ear cuff &amp; droplet stud echoing a horse's attentive ear listening in stillness.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c2/c2_prod_2_pendant.jpg" alt="KAMAN Pendant">
+            <div class="pack-meta">
+              <strong>KAMAN Saddle Arch Pendant</strong>
+              <span class="fa-n">آویز کمان</span>
+              <span class="desc">Asymmetrical solid-silver crescent arch suspended on a minimalist dark espresso braided cord.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c2/c2_prod_3_stack.jpg" alt="ASAR Ring Trio">
+            <div class="pack-meta">
+              <strong>ASAR Imprint Ring Trio</strong>
+              <span class="fa-n">ست سه‌تایی اثر</span>
+              <span class="desc">Three interlocking undulating silver bands preserving hand-carved thumb ripples in brushed 925 silver.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="bi">
+            <div class="en">
+              <span class="mini-label">SAMPLE CAPTION · CAMPAIGN 02</span>
+              "Everyday vessel, wearable sculpture. From hand-carved wax to our matte heritage-olive box — every piece is felt long before it is ever seen."
+            </div>
+            <div class="fa">
+              <span class="mini-label" style="direction: ltr; text-align: end;">نمونه کپشن فارسی · کمپین دوم</span>
+              «شیءِ روزمره، مجسمهٔ پوشیدنی. از مومِ تراش‌خورده تا جعبهٔ زیتونیِ سائورا؛ هر قطعه پیش از رسیدن به دستِ شما، بارها لمس شده است.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 02 Products</span>
+        <span>07 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 8: CAMPAIGN 02 — VISUAL SPREAD -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">Campaign 02 · Craft, Ceramics, Monochrome &amp; Story</span>
+          <h2 class="h2-en">Narrated by Hands — Visual Rollout</h2>
+        </div>
+        <h2 class="h2-fa">اجرای کامل بصری کمپین دوم (گالری، ساخت و بسته‌بندی)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="spread-grid">
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_still_ceramics.jpg" alt="Ceramics"></div>
+            <figcaption class="shot-cap"><span>Still-Life · Ceramic Saucers</span><span class="fa-s">سرامیک و نقره</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_editorial_profile.jpg" alt="Side Profile"></div>
+            <figcaption class="shot-cap"><span>Editorial · Ear &amp; Collarbone</span><span class="fa-s">نیم‌رخ ادیتوریال</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_mono_hands.jpg" alt="Mono Hands"></div>
+            <figcaption class="shot-cap"><span>Carousel · B&amp;W Fine Art</span><span class="fa-s">سیاه‌وسفید دست</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_craft_packaging.jpg" alt="Olive Packaging"></div>
+            <figcaption class="shot-cap"><span>Carousel · Wax &amp; Olive Box</span><span class="fa-s">بسته‌بندی زیتونی</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_reel_keyframe.jpg" alt="Reel 02"></div>
+            <figcaption class="shot-cap"><span>9:16 Reel · Afternoon Light</span><span class="fa-s">فریم ریلز ۰۲</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c2/c2_story_visual.jpg" alt="Story 02"></div>
+            <figcaption class="shot-cap"><span>9:16 Story · Raw Travertine</span><span class="fa-s">استوری ۹:۱۶</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 02 Visuals</span>
+        <span>08 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 9: CAMPAIGN 03 — CONCEPT & WHITE-BG MASTER PACKSHOTS -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">06 · Campaign 03 — White-BG Master Products</span>
+          <h2 class="h2-en">From Stable to Evening</h2>
+        </div>
+        <h2 class="h2-fa">۰۶ · کمپین سوم: از اصطبل تا شب (پک‌شات‌های سفید مرجع)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="en">
+            <p class="lead-en">Lived Equestrian Quiet-Luxury — transitioning effortlessly from mountain riding camps to candlelit Tehran dinners.</p>
+            <p>Activating the founder's real equestrian community while expanding appeal to Tehran's modern luxury buyers, Campaign 03 culminates in the Collection 01 Private Preview waitlist invitation.</p>
+          </div>
+          <div class="fa">
+            <p class="lead-fa">لوکسِ آرامِ سوارکاری — حرکت بی‌وقفه از باشگاه‌های دامنه‌کوه تا میزهای شامِ شبانهٔ تهران.</p>
+            <p>کمپین سوم هم جامعهٔ واقعی سوارکاران را فعال می‌کند و هم کاربرد شبانهٔ قطعات را نشان می‌دهد و در نهایت به دعوت‌نامهٔ پیش‌نمایش خصوصی کالکشن اول می‌رسد.</p>
+          </div>
+        </div>
+
+        <div class="pack-grid">
+          <article class="pack-card">
+            <img src="assets/campaigns/c3/c3_prod_1_bracelet.jpg" alt="REKAB Bracelet">
+            <div class="pack-meta">
+              <strong>REKAB Stirrup Link Bracelet</strong>
+              <span class="fa-n">دستبند رکاب</span>
+              <span class="desc">Architectural solid 925 silver stirrup-inspired hand-cast links finished with a curved bar toggle clasp.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c3/c3_prod_2_doublering.jpg" alt="OFOGH Ring">
+            <div class="pack-meta">
+              <strong>OFOGH Horizon Double Ring</strong>
+              <span class="fa-n">انگشتر دوخطی افق</span>
+              <span class="desc">Bold fluid double-band wave sculpture contrasting brushed satin surfaces with mirror bevels.</span>
+            </div>
+          </article>
+
+          <article class="pack-card">
+            <img src="assets/campaigns/c3/c3_prod_3_drops.jpg" alt="YAL Drops">
+            <div class="pack-meta">
+              <strong>YAL Crest Drop Earrings</strong>
+              <span class="fa-n">گوشواره آویز یال</span>
+              <span class="desc">Elongated sinuous S-curve drops subtly echoing the SAORA monogram and catching evening candlelight.</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="card">
+          <div class="bi">
+            <div class="en">
+              <span class="mini-label">SAMPLE CAPTION · CAMPAIGN 03</span>
+              "Between warm paddock earth and quiet foothills — sculptural 925 sterling silver lived in from morning rides to twilight. Collection 01 Private Preview coming soon."
+            </div>
+            <div class="fa">
+              <span class="mini-label" style="direction: ltr; text-align: end;">نمونه کپشن فارسی · کمپین سوم</span>
+              «جایی میانِ خاکِ گرمِ مانژ و سکوتِ کوهستان؛ نقره‌ای که به همان اندازه که در اصطبل زنده است، در شب‌های شهر می‌درخشد. پیش‌نمایش خصوصی کالکشن اول به‌زودی.»
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 03 Products</span>
+        <span>09 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 10: CAMPAIGN 03 — VISUAL SPREAD -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">Campaign 03 · Riding Camp, Candlelight &amp; Launch</span>
+          <h2 class="h2-en">From Stable to Evening — Visual Rollout</h2>
+        </div>
+        <h2 class="h2-fa">اجرای کامل بصری کمپین سوم (باشگاه، شب و کارت لانچ)</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="spread-grid">
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_editorial_camp.jpg" alt="Riding Camp"></div>
+            <figcaption class="shot-cap"><span>Pinned · Golden-Hour Camp</span><span class="fa-s">ساعت طلایی باشگاه</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_poster_launch.jpg" alt="Launch Card"></div>
+            <figcaption class="shot-cap"><span>Pinned · Collection 01 Card</span><span class="fa-s">دعوت‌نامه لانچ</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_evening_table.jpg" alt="Evening Table"></div>
+            <figcaption class="shot-cap"><span>Pinned · Candlelit Dinner</span><span class="fa-s">میز شام و شمع</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_evening_earrings.jpg" alt="Evening Earrings"></div>
+            <figcaption class="shot-cap"><span>Carousel · YAL in Candlelight</span><span class="fa-s">گوشواره یال در شب</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_still_tack.jpg" alt="Tack Still Life"></div>
+            <figcaption class="shot-cap"><span>Still-Life · Boot &amp; Silk</span><span class="fa-s">چرم و ابریشم</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/c3/c3_story_visual.jpg" alt="Story 03"></div>
+            <figcaption class="shot-cap"><span>9:16 Story · Olive Velvet</span><span class="fa-s">استوری ۹:۱۶</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · Campaign 03 Visuals</span>
+        <span>10 / 11</span>
+      </footer>
+    </section>
+
+    <!-- PAGE 11: OPENING COMING SOON TRIPTYCH & HIGHLIGHT ARCHITECTURE (CLIENT-SAFE) -->
+    <section class="page">
+      <header class="p-head">
+        <div>
+          <span class="kicker">07 · Pre-Launch Triptych &amp; Highlight System</span>
+          <h2 class="h2-en">Coming Soon Opening Row &amp; 6 Highlights</h2>
+        </div>
+        <h2 class="h2-fa">۰۷ · ردیف آغازین (Coming Soon) و معماری ۶ هایلایت</h2>
+      </header>
+
+      <div class="body-stack">
+        <div class="bi">
+          <div class="en">Before revealing full pieces, SAORA opens from 0 posts with a mysterious <strong>3-post "Coming Soon" triptych</strong> (2 atmospheric vertical teaser Reels flanking the Heritage Olive monogram card) backed by <strong>6 vector-covered Story Highlights (26 slides)</strong>.</div>
+          <div class="fa">صفحهٔ سائورا از صفر پست با یک <strong>تکه‌نگارهٔ سه‌پستی «Coming Soon»</strong> آغاز می‌شود (دو ریلز حسی در دو طرف کارت زیتونی مونوگرام) و بلافاصله با <strong>۶ هایلایت وکتوری (۲۶ اسلاید با کپشن و هشتگ)</strong> اعتماد مخاطب را می‌سازد.</div>
+        </div>
+
+        <div class="spread-grid">
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/cs/cs_01_teaser_video.jpg" alt="Coming Soon Teaser 01"></div>
+            <figcaption class="shot-cap"><span>Teaser Reel 01 · Dawn Mist</span><span class="fa-s">تیزر ۰۱ · سکوت صبح</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/cs/cs_02_coming_soon_card.jpg" alt="Coming Soon Card"></div>
+            <figcaption class="shot-cap"><span>Pinned · Olive Reveal Card</span><span class="fa-s">رونمایی مونوگرام</span></figcaption>
+          </figure>
+          <figure class="shot" style="margin:0;">
+            <div class="shot-img"><img src="assets/campaigns/cs/cs_03_hands_blind_video.jpg" alt="Coming Soon Teaser 02"></div>
+            <figcaption class="shot-cap"><span>Teaser Reel 02 · Hands &amp; Light</span><span class="fa-s">تیزر ۰۲ · دست و نور</span></figcaption>
+          </figure>
+        </div>
+
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Highlight / هایلایت</th>
+              <th>Slides</th>
+              <th>Vector Cover Motif</th>
+              <th>Strategic Logic / منطق استراتژیک</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>COMING SOON</strong></td><td>4</td><td>Dawn Arc &amp; S-Wave (Olive)</td><td class="fa-cell">ایجاد انتظار پیش از لانچ و ثبت‌نام لیست پیش‌نمایش خصوصی در دایرکت.</td></tr>
+            <tr><td><strong>STORY · روایت</strong></td><td>5</td><td>Single-Line Closed Eye (Ivory)</td><td class="fa-cell">روایت اصیل اسب نابینا، فلسفهٔ «لمس پیش از دیدن» و تمایز برند.</td></tr>
+            <tr><td><strong>COLL. 01</strong></td><td>5</td><td>Intersecting Rings (Olive)</td><td class="fa-cell">کاتالوگ سریع هر ۹ قطعهٔ نقرهٔ ۹۲۵ با نام فارسی و لاتین.</td></tr>
+            <tr><td><strong>CRAFT · ساخت</strong></td><td>4</td><td>Carving Chisel &amp; Wave (Ivory)</td><td class="fa-cell">نمایش موم‌تراشی، پرداخت مات دستی و آنباکسینگ جعبهٔ زیتونی.</td></tr>
+            <tr><td><strong>STABLE · اصطبل</strong></td><td>4</td><td>Minimal Stirrup Arch (Olive)</td><td class="fa-cell">پیوند با جامعهٔ سوارکاران ایران و کاربرد قطعات از باشگاه تا شب.</td></tr>
+            <tr><td><strong>CARE &amp; ORDER</strong></td><td>4</td><td>Wax-Sealed Envelope (Ivory)</td><td class="fa-cell">رفع تردید خرید آنلاین: عیار ۹۲۵، تعیین سایز، نگهداری و ارسال ایران.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="p-foot">
+        <span>SAORA SILVER · @SAORASTUDIOJEW · CLIENT DECK</span>
+        <span>11 / 11</span>
+      </footer>
+    </section>
+
+  </main>
+</body>
+</html>
